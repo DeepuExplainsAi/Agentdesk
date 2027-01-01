@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
 import { auditServer } from '../../scripts/audit/server';
 import { fixtureLogin } from '../../scripts/audit/auth';
 import { auditPage } from '../../scripts/audit/geometry';
@@ -7,7 +6,7 @@ import { auditPage } from '../../scripts/audit/geometry';
 for (const width of [1440, 1024, 390]) {
   test(`persisted questions: create, keys, failed save, retry, custom answer and skip at ${width}`, async ({
     browser,
-  }) => {
+  }, testInfo) => {
     const host = await auditServer('questions-ui');
     const context = await browser.newContext({
       viewport: { width, height: 900 },
@@ -54,9 +53,8 @@ for (const width of [1440, 1024, 390]) {
       await card.getByRole('button', { name: 'Done', exact: true }).click();
       await expect(card.getByRole('alert')).toHaveText('Question fixture unavailable');
       await expect(card.locator('input[type=radio]').first()).toBeChecked();
-      mkdirSync('artifacts/round16/questions', { recursive: true });
       await page.screenshot({
-        path: `artifacts/round16/questions/${width}-failed-save.png`,
+        path: testInfo.outputPath(`${width}-failed-save.png`),
         fullPage: true,
       });
       fail = false;
@@ -131,7 +129,7 @@ for (const width of [1440, 1024, 390]) {
       await page.mouse.move(0, 0);
       expect((await auditPage(page)).findings).toEqual([]);
       await page.screenshot({
-        path: `artifacts/round16/questions/${width}-resolved.png`,
+        path: testInfo.outputPath(`${width}-resolved.png`),
         fullPage: true,
       });
       expect(errors).toEqual([]);

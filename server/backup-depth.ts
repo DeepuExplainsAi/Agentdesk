@@ -30,15 +30,22 @@ export const depthBackupSchemas = {
       resolvedAt: time.optional(),
       answer: z.string().max(12000).optional(),
       answerDeliveryId: id.optional(),
+      resolution: z.literal('permission').optional(),
     })
     .strict()
     .refine(
       (question) =>
-        question.status === 'pending'
-          ? !question.answerDeliveryId && question.resolvedAt === undefined
-          : !!question.answerDeliveryId &&
+        question.resolution === 'permission'
+          ? // Explicit permission resolution: answered or skipped by the owner, no continuation turn.
+            question.status !== 'pending' &&
+            !question.answerDeliveryId &&
             question.resolvedAt !== undefined &&
-            question.answer !== undefined,
+            question.answer !== undefined
+          : question.status === 'pending'
+            ? !question.answerDeliveryId && question.resolvedAt === undefined
+            : !!question.answerDeliveryId &&
+              question.resolvedAt !== undefined &&
+              question.answer !== undefined,
       'Invalid question resolution',
     ),
   customers: depthSchemas['customer.save'].extend({ id, updatedAt: time.optional() }),

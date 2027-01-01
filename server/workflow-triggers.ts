@@ -1,15 +1,19 @@
 import { createHash, randomBytes, createHmac, timingSafeEqual } from 'node:crypto';
+import { RepositoryLoopGuard } from './repo-loop-guard';
 import { Secrets } from './secrets';
 import { CronExpressionParser } from 'cron-parser';
 import { z } from 'zod';
 import type { Core } from './core';
 import { PublicError, publicMessage } from './public-error';
 import { WindowLimit } from './api-security';
+import { matchTriggerEvent, type IncomingEvent, type TriggerMatch } from '../shared/workflow-event';
+import { chatEvent, emailEvent, repositoryEvent } from '../shared/workflow-event-adapters';
 const digest = (s: string) => createHash('sha256').update(s).digest('hex');
 type Trigger = {
   id: string;
   workflowId: string;
-  kind: 'webhook' | 'schedule';
+  kind: 'webhook' | 'schedule' | 'email' | 'chat' | 'repository';
+  match?: TriggerMatch;
   enabled: boolean;
   cron: string;
   timezone: string;
@@ -18,6 +22,7 @@ type Trigger = {
   lastError?: string;
 };
 export class WorkflowTriggers {
+  private repoGuard = new RepositoryLoopGuard();
   private busy = false;
   private pendingHooks = new Map<string, { bodyHash: string; promise: Promise<any> }>();
   private timer: ReturnType<typeof setInterval>;
@@ -31,7 +36,7 @@ export class WorkflowTriggers {
     core.handlers.set('workflow.triggers', () =>
       core.store.all<Trigger>('workflowTriggers').map(({ secretHash, ...r }) => r),
     );
-    core.handlers.set('workflow.trigger', ({ id, kind, enabled, cron, timezone }) => {
+    core.handlers.set('workflow.trigger', ({ id, kind, enabled, cron, timezone, match }) => {
       core.require('workflows', id);
       const key = id + '-' + kind,
         old = core.store.get<Trigger>('workflowTriggers', key);
@@ -52,6 +57,7 @@ export class WorkflowTriggers {
         timezone,
         nextRun,
         secretHash: secret ? digest(secret) : old?.secretHash,
+        ...(match ? { match } : {}),
       };
       if (secret) this.secrets.set('workflow-hook-' + key, secret);
       if (!enabled && kind === 'webhook') this.secrets.remove('workflow-hook-' + key);
@@ -146,6 +152,47 @@ export class WorkflowTriggers {
       id: row.workflowId,
       requestId: 'hook-' + requestId,
     });
+  }
+  /** Spec file 00, row 253: a matched email, chat or repository event runs the workflow once per event id. */
+  async event(triggerId: string, event: IncomingEvent) {
+    const row = this.core.store.get<Trigger>('workflowTriggers', triggerId);
+    if (!row || !['email', 'chat', 'repository'].includes(row.kind))
+      throw new PublicError('Trigger not found');
+    if (!row.enabled) throw new PublicError('Trigger disabled');
+    if (!matchTriggerEvent(row, event)) return null;
+    if (event.kind === 'repository') {
+      // AUD-01-091: a repository run is capped per branch, and events the bot caused are suppressed.
+      const target = `${event.repository ?? ''}#${event.branch ?? ''}`;
+      const now = Date.now();
+      if (this.repoGuard.suppressesSelfEvent(target, now)) return null;
+      if (!this.repoGuard.allowRun(target, now))
+        throw new PublicError('Repository loop guard refused this run: 3 runs already in the last 10 minutes');
+    }
+    if (this.core.require<{ paused: boolean }>('workflows', row.workflowId).paused)
+      throw new PublicError('Workflow is paused');
+    return this.core.execute('workflow.run', {
+      id: row.workflowId,
+      requestId: 'event-' + event.id,
+    });
+  }
+  /** Spec file 00, row 253: a new mail message is offered to every enabled email trigger. A refused run does not stop the others. */
+  async dispatchEmail(message: { messageId: string; from: string }) {
+    await this.dispatch('email', emailEvent(message));
+  }
+  /** Spec file 00, row 253: an accepted chat message is offered to every enabled chat trigger. */
+  async dispatchChat(message: { id: string; channel: string; user: string }) {
+    await this.dispatch('chat', chatEvent(message));
+  }
+  /** Spec file 00, row 253: a branch push is offered to every enabled repository trigger. The payload is checked first. */
+  async dispatchRepository(payload: any) {
+    const event = repositoryEvent(payload);
+    await this.dispatch('repository', event);
+  }
+  private async dispatch(kind: 'email' | 'chat' | 'repository', event: IncomingEvent) {
+    for (const row of this.core.store.all<Trigger>('workflowTriggers')) {
+      if (row.kind !== kind || !row.enabled) continue;
+      await this.event(row.id, event).catch(() => undefined);
+    }
   }
   async tick(now = Date.now()) {
     if (this.busy) return;

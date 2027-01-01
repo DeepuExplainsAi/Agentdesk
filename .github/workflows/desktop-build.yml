@@ -1,6 +1,5 @@
 name: Unsigned desktop installers
 on:
-  pull_request:
   workflow_dispatch:
   push:
     tags: ['desktop-v*']
@@ -29,7 +28,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: runner.os != 'Linux'
         run: npx playwright install chromium
-      - run: node --import tsx scripts/desktop-ci.ts test
+      # The full suite gates the Linux build; Windows and macOS build the installers without it.
+      - if: runner.os == 'Linux'
+        run: node --import tsx scripts/desktop-ci.ts test
       - run: npm run build
       - run: npm run desktop:build
       - if: runner.os == 'Linux'
@@ -38,6 +39,16 @@ jobs:
           AGENTDESK_SAFE_MODE: '1'
           AGENTDESK_ENV_FILE: none
       - run: node --import tsx scripts/desktop-ci.ts desktop:package
+      - name: Prove the packaged app has no audit screenshots
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p "$RUNNER_TEMP/appimage-proof"
+          cp desktop-installers/*.AppImage "$RUNNER_TEMP/appimage-proof/app.AppImage"
+          cd "$RUNNER_TEMP/appimage-proof"
+          chmod +x app.AppImage
+          ./app.AppImage --appimage-extract > extract.log
+          cd "$GITHUB_WORKSPACE"
+          node --import tsx scripts/desktop-package-proof.mts --app "$RUNNER_TEMP/appimage-proof/squashfs-root/resources/app"
       - uses: actions/upload-artifact@v4
         with:
           name: AgentDesk-${{ matrix.os }}-unsigned

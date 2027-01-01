@@ -1,0 +1,12 @@
+[WebServer] (node:214878) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/e2e/browser-teaching.spec.ts:8:3 › owner records, reviews, teaches in chat and replays with new input at 1440 (26.5s)
+  ✓  2 tests/e2e/browser-teaching.spec.ts:349:1 › an unacknowledged inline message retains its identity across closing the browser pane (6.0s)
+  ✓  3 tests/e2e/phase-questions.spec.ts:85:1 › new questions announce their agent and count without stealing settings focus (3.0s)
+  ✓  4 tests/e2e/providers-phase.spec.ts:9:3 › provider defaults, persisted custom configuration and recoverable operations at 1440 (6.0s)
+  ✓  5 tests/e2e/vault-phase.spec.ts:75:1 › a committed vault creation retries refresh without duplicating or retaining plaintext (3.6s)
+
+  5 passed (47.3s)

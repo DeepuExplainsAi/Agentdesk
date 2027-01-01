@@ -29,9 +29,37 @@ lines.once('line', async (line) => {
     }
     if (input.model === 'demo-concise')
       response = 'Offline demo · Concise mode\n' + response.slice(0, 900);
-    const chunks = response.match(/.{1,22}(?:\s|$)|.{1,22}/gs) || [];
+    // Test hooks: honoured only when the server passes AGENTDESK_TEST_HOOKS=1. Off in user builds.
+    const hooksOn = process.env.AGENTDESK_TEST_HOOKS === '1';
+    // The fail-once marker fails only the first attempt; a retry of the same turn completes.
+    const failOnce = /\[\[demo-fail-once\]\]/.test(prompt) && !input.context?.retry;
+    if (hooksOn && (/\[\[demo-fail\]\]/.test(prompt) || failOnce)) {
+      await out({ type: 'error', message: 'Demo turn failed on request' });
+      lines.close();
+      process.exitCode = 1;
+      return;
+    }
+    // A resumed turn replays the same answer and skips the characters already shown.
+    const resumeSkip = Math.max(0, Math.min(response.length, Number(input.context?.resumeSkip) || 0));
+    const body = response.slice(resumeSkip);
+    // A stream break is injected only on a fresh turn, so a resumed turn can run to completion.
+    const stopAfter =
+      hooksOn && resumeSkip === 0
+        ? Number((prompt.match(/\[\[demo-stop-after:(\d+)\]\]/) || [])[1])
+        : NaN;
+    const chunks = body.match(/.{1,22}(?:\s|$)|.{1,22}/gs) || [];
+    let sent = 0;
     for (const chunk of chunks) {
+      if (Number.isFinite(stopAfter) && sent + chunk.length >= stopAfter) {
+        const cut = chunk.slice(0, stopAfter - sent);
+        if (cut) await out({ type: 'delta', text: cut });
+        // A stream break: the process ends before the provider reports completion.
+        lines.close();
+        process.exitCode = 1;
+        return;
+      }
       await out({ type: 'delta', text: chunk });
+      sent += chunk.length;
       await new Promise((r) => setTimeout(r, delay));
     }
     await out({ type: 'complete' });

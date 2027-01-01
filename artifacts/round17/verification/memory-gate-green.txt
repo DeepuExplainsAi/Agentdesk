@@ -1,0 +1,16 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+ ✓ tests/reach-catalogs.test.ts (7 tests) 2186ms
+   ✓ keeps every catalog key complete and every extracted static JSX message out of component text 524ms
+   ✓ registers every persisted tool outcome in every language before rendering traces 1064ms
+(node:307629) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/memory-reviews.test.ts (1 test) 53ms
+ ✓ tests/name-hygiene.test.ts (1 test) 481ms
+   ✓ keeps tracked and new non-ignored source and narratives neutral, excluding only the rule dictionary 480ms
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Start at  12:32:04
+   Duration  3.82s (tests 78%, import 17%, transform 4%)

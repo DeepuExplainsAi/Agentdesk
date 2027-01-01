@@ -1,3 +1,4 @@
+import { MemoryReviews } from './memory-reviews';
 import type { SideQuestion } from '../shared/side-question';
 import { currentActor } from './request-context';
 import { readFileSync } from 'node:fs';
@@ -9,12 +10,16 @@ import type { Runtime } from './runtime';
 import { demoStream } from './runtime';
 import type { Agent, Delivery, Thread, Channel } from '../shared/types';
 import { PublicError, ToollessUnsupportedError } from './public-error';
+import { providerHealth } from './runner';
 import { depthSchemas } from '../shared/depth-contracts';
 import { commandSchemas } from '../shared/contracts';
+import { assertMemoryCapacity } from './memory-caps';
 export class Depth {
+  private memoryTimer?: ReturnType<typeof setInterval>;
   active = 0;
   controllers = new Set<AbortController>();
   close() {
+    clearInterval(this.memoryTimer);
     for (const c of this.controllers) c.abort();
   }
   async settle() {
@@ -26,6 +31,15 @@ export class Depth {
     readonly runtime: Runtime,
   ) {
     const s = core.store;
+    const memoryReviews = new MemoryReviews(core);
+    this.memoryTimer = setInterval(() => {
+      try {
+        memoryReviews.tick();
+      } catch {
+        /* Preserve the last proposal on a failed background scan; retry next tick. */
+      }
+    }, 10000);
+    this.memoryTimer.unref();
     core.routeChannel = async (channel, text) => {
       const members = channel.agentIds.map((id: string) => ({
         id,
@@ -51,6 +65,7 @@ export class Depth {
     };
     core.handlers.set('runner.status', () => ({
       runnerStatus: s.all('runnerStatus'),
+      processHealth: providerHealth(),
       capabilities: {
         pinnedRunners: Object.keys(
           JSON.parse(
@@ -245,6 +260,7 @@ export class Depth {
       return s.transaction(() => {
         if (approved) {
           core.require('agents', row.agentId);
+          assertMemoryCapacity(s, row.agentId);
           s.put('memories', {
             id: uid('memory'),
             agentId: row.agentId,
@@ -439,7 +455,14 @@ export class Depth {
       }
     };
     try {
-      if (agent.provider === 'demo') await demoStream(agent, prompt, delta, controller.signal);
+      if (agent.provider === 'demo')
+        await demoStream(agent, prompt, delta, controller.signal, {
+          skills: [],
+          memories: [
+            this.core.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
+            agent.instructions,
+          ].filter(Boolean),
+        });
       else if (this.runtime.external)
         await this.runtime.external(
           agent,

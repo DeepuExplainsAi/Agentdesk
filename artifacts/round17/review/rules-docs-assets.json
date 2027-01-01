@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "groups": [
+    {
+      "group_id": 1,
+      "source": "system",
+      "pattern": "default",
+      "files": [
+        "DECISIONS.md",
+        "GAPS.md",
+        "PROGRESS.md",
+        "artifacts/round16/gap-matrix.md",
+        "artifacts/round16/phase-jn/review/README.md",
+        "artifacts/round17/gap-matrix.md",
+        "artifacts/round17/review/DISPOSITIONS.md",
+        "docs/FEATURE-MATRIX.md",
+        "extension/theme.css",
+        "src/layout-fixes.css",
+        "src/tokens.css"
+      ],
+      "rule": "#### Correctness\nIs the logic correct? Are there missing boundary conditions?\nAre exceptions handled properly?\nIs it thread-safe in concurrent scenarios?\n\n#### Security\nAre there security vulnerabilities such as SQL injection or XSS?\nIs sensitive information handled correctly?\nIs permission validation complete?\n\n#### Performance\nAre there obvious performance issues (e.g., N+1 queries, unnecessary loops)?\nAre resources properly released?\n\n#### Maintainability\nIs the code clear and easy to understand?\nDo names accurately express intent?\nDoes it follow the project’s existing code style and architecture patterns?\n\n#### Test Coverage\nDo critical logic paths have corresponding test cases?\nDo test cases cover boundary conditions?"
+    },
+    {
+      "group_id": 2,
+      "source": "system",
+      "pattern": "**/*.{json,json5,jsonc}",
+      "files": [
+        "config/locale-coverage.json",
+        "src/locales/ar.json",
+        "src/locales/de.json",
+        "src/locales/en.json",
+        "src/locales/es.json",
+        "src/locales/fr.json",
+        "src/locales/hi.json",
+        "src/locales/it.json",
+        "src/locales/ja.json",
+        "src/locales/ko.json",
+        "src/locales/pt.json",
+        "src/locales/ru.json",
+        "src/locales/zh.json"
+      ],
+      "rule": "Check JSON files for spelling errors in json-keys; ignore the content of json-values."
+    }
+  ]
+}

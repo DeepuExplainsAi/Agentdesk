@@ -1,12 +1,18 @@
 import type { Page } from 'playwright-core';
-export type ChallengeState = 'cleared' | 'checking' | 'needs-user';
-export function challengeState(text: string, interactive: boolean): ChallengeState {
+export type ChallengeState = 'cleared' | 'checking' | 'needs-user' | 'blocked';
+// AUD-04-067: HTTP 403 and bot-protection or access-denied block pages are 'blocked'. A human check stays 'needs-user'.
+export function challengeState(text: string, interactive: boolean, httpStatus?: number): ChallengeState {
   if (
     /verify (?:you are|you're) human|complete the security check|unusual traffic|human verification|solve the puzzle/i.test(
       text,
     )
   )
     return 'needs-user';
+  if (
+    httpStatus === 403 ||
+    /bot protection|access denied|request blocked|you have been blocked/i.test(text)
+  )
+    return 'blocked';
   if (
     /checking your browser|verifying your browser|security check in progress|please wait.*verification/i.test(
       text,

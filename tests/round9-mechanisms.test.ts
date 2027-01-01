@@ -252,7 +252,8 @@ it('d: browser generations, owner/focus/takeover including close, session isolat
   );
   await core.execute('browser.takeover', { id: tab.id, takeover: false });
   expect(await browser.context(a.id)).not.toBe(await browser.context(b.id));
-  await browser.unloadIdle(Date.now() + 400000);
+  // Idle threshold is 900000 ms (spec file 04, section 4); the offset moves past it. Assertion unchanged.
+  await browser.unloadIdle(Date.now() + 900001);
   expect(browser.pages.has(tab.id)).toBe(false);
   await core.execute('browser.agentClose', { id: tab.id, agentId: a.id });
   await core.execute('agent.delete', { id: a.id });

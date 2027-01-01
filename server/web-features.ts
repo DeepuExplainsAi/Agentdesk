@@ -31,6 +31,11 @@ export function validateSitePath(path: string) {
     throw new PublicError('Invalid static file path or type');
   return path;
 }
+const SITE_TOTAL_BYTES = 10_000_000;
+const SITE_MAX_FILES = 20;
+const SITE_MAX_ACTIVE = 10;
+const SITE_TTL_MS = 30 * 86_400_000;
+
 export function registerWebFeatures(core: Core, secrets: Secrets) {
   const s = core.store;
   core.handlers.set('agent.clearHistory', async ({ id }) => {
@@ -116,6 +121,8 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
       throw new PublicError('Column names must be unique');
     input.grants.forEach((g: any) => core.require('agents', g.agentId));
     const old = input.id ? core.require<any>('tables', input.id) : undefined;
+    if (!old && s.all<any>('tables').length >= 64)
+      throw new PublicError('Up to 64 shared tables can exist');
     if (old?.rows.length && JSON.stringify(old.columns) !== JSON.stringify(input.columns))
       throw new PublicError('Clear rows before changing columns');
     return s.put('tables', {
@@ -243,6 +250,42 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
       expiresAt: Date.now() + 300000,
     });
     return {
+      areas: files.reduce<Record<string, number>>(
+        (areas, f) => {
+          const area = f.path.startsWith('Agents/')
+            ? 'agents'
+            : f.path.startsWith('cache/')
+              ? 'cache'
+              : f.path.startsWith('files/')
+                ? 'files'
+                : 'other';
+          areas[area] += f.bytes;
+          return areas;
+        },
+        { agents: 0, cache: 0, files: 0, other: 0 },
+      ),
+      agents: core.snapshot().agents.map((a) => ({
+        id: a.id,
+        name: a.name,
+        bytes: files
+          .filter((f) => f.path.startsWith('Agents/' + a.id + '/'))
+          .reduce((n, f) => n + f.bytes, 0),
+      })),
+      conversations: Object.values(
+        core
+          .snapshot()
+          .messages.reduce<Record<string, { id: string; name: string; bytes: number }>>(
+            (rows, message) => {
+              const id = message.conversationId;
+              const row = (rows[id] ||= { id, name: id, bytes: 0 });
+              row.bytes += Buffer.byteLength(JSON.stringify(message));
+              return rows;
+            },
+            Object.create(null),
+          ),
+      )
+        .sort((a, b) => b.bytes - a.bytes)
+        .slice(0, 10),
       bytes: files.reduce((n, f) => n + f.bytes, 0),
       files: files.length,
       candidates,
@@ -278,17 +321,20 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
   core.handlers.set('site.publish', (input) => {
     owner();
     core.require('agents', input.agentId);
-    if (
-      input.files.reduce(
-        (n: number, f: any) =>
-          n +
-          (f.encoding === 'base64'
-            ? Buffer.from(f.content, 'base64').length
-            : Buffer.byteLength(f.content)),
-        0,
-      ) > 2000000
-    )
-      throw new PublicError('Site limit is 2MB');
+    // 0.96.7 delta: 10 MB total and 10 MB per file, 20 files, 10 active sites, 30-day expiration.
+    const sizes = input.files.map((f: any) =>
+      f.encoding === 'base64' ? Buffer.from(f.content, 'base64').length : Buffer.byteLength(f.content),
+    );
+    if (sizes.reduce((n: number, b: number) => n + b, 0) > SITE_TOTAL_BYTES)
+      throw new PublicError('Site limit is 10MB');
+    if (sizes.some((b: number) => b > SITE_TOTAL_BYTES)) throw new PublicError('File limit is 10MB');
+    if (input.files.length > SITE_MAX_FILES) throw new PublicError('Sites hold at most 20 files');
+    if (!input.id) {
+      const now = Date.now();
+      const active = s.all<any>('sites').filter((r) => r.enabled && r.expiresAt && r.expiresAt > now);
+      if (active.length >= SITE_MAX_ACTIVE)
+        throw new PublicError('At most 10 active sites; disable or remove one first');
+    }
     const paths = input.files.map((f: any) => validateSitePath(f.path));
     if (!paths.includes('index.html') || new Set(paths).size !== paths.length)
       throw new PublicError('Unique paths and index.html required');
@@ -299,6 +345,7 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
       token: old?.token || randomBytes(24).toString('hex'),
       enabled: true,
       updatedAt: Date.now(),
+      expiresAt: Date.now() + SITE_TTL_MS,
     });
     event('site.publish', row.id);
     return row;
@@ -377,6 +424,8 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
     return { ok: true };
   });
   core.handlers.set('connection.invoke', async ({ id, agentId, input }) => {
+    if (s.get<any>('settings', 'preferences')?.experimentalConnections === false)
+      throw new PublicError('Custom connection execution is off in Experimental settings');
     const c = core.require<any>('connections', id),
       actor = currentActor();
     if (actor && !['owner', 'admin'].includes(actor.role) && !actor.agentIds.includes(agentId))
@@ -538,7 +587,9 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
   });
   return {
     site(token: string, path: string) {
-      const row = s.all<any>('sites').find((r) => r.token === token && r.enabled);
+      const row = s
+        .all<any>('sites')
+        .find((r) => r.token === token && r.enabled && r.expiresAt && r.expiresAt > Date.now());
       if (!row) throw new PublicError('Site unavailable');
       const file = row.files.find((f: any) => f.path === validateSitePath(path || 'index.html'));
       if (!file) throw new PublicError('File unavailable');

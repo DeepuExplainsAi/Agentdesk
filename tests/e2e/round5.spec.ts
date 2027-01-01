@@ -105,7 +105,10 @@ test('Round 5 real file inputs import ZIP skills and restore a secret-free bundl
       .getByRole('navigation', { name: 'Pages' })
       .getByRole('button', { name: 'Library', exact: true })
       .click();
-    await page.getByRole('button', { name: 'Skills', exact: true }).click();
+    await page
+      .getByRole('navigation', { name: 'Library sections' })
+      .getByRole('button', { name: 'Skills', exact: true })
+      .click();
     await page.getByLabel('Import skill ZIP', { exact: true }).setInputFiles({
       name: 'fixture.zip',
       mimeType: 'application/zip',
@@ -132,6 +135,9 @@ test('Round 5 real file inputs import ZIP skills and restore a secret-free bundl
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(backup)),
     });
+    await expect(restore.getByRole('region', { name: 'Review import' })).toBeVisible();
+    expect((await destination.api('workspace.snapshot')).agents).toHaveLength(0);
+    await restore.getByRole('button', { name: 'Apply reviewed import', exact: true }).click();
     await expect
       .poll(async () => (await destination.api('workspace.snapshot')).agents[0]?.name)
       .toBe('Backup fixture agent');
@@ -141,7 +147,7 @@ test('Round 5 real file inputs import ZIP skills and restore a secret-free bundl
       mimeType: 'application/json',
       buffer: Buffer.from('not-json'),
     });
-    await expect(restore.getByRole('status')).toContainText('Invalid backup JSON');
+    await expect(restore.getByRole('alert')).toContainText('Invalid backup JSON');
     await expect(input).toHaveValue('');
     expect(errors).toEqual([]);
   } finally {

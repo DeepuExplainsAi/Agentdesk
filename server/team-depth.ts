@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Core } from './core';
+import { DM_TEXT_CHARS } from './prompt-limits';
 
 type Data = {
   get<T = any>(collection: string, id: string): T | undefined;
@@ -48,7 +49,8 @@ export class TeamLedger {
         throw new Error('Message id already used');
       return previous;
     }
-    if (!text.trim() || text.length > 12000) throw new Error('Bounded message required');
+    // AUD-04-004-C: the spec's direct-message limit (DM_TEXT_CHARS, 20,000 characters).
+    if (!text.trim() || text.length > DM_TEXT_CHARS) throw new Error('Bounded message required');
     const rows = this.store.all<any>('directMessages').filter((m) => m.threadId === threadId);
     if (rows.length >= 10000) throw new Error('Direct thread limit reached');
     const row = this.store.put('directMessages', {

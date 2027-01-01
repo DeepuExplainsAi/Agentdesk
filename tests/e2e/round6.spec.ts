@@ -55,10 +55,11 @@ test('Round 6 command runner streams live plans, side questions stay out of hist
     expect((await api('workspace.snapshot')).memories).toHaveLength(0);
     const n = (await api('workspace.snapshot')).messages.length;
     await page.getByRole('button', { name: 'Workspace tools', exact: true }).click();
-    await page.getByLabel('Side question or helper task', { exact: true }).fill('A side question');
+    await page.getByLabel('Your question about this chat', { exact: true }).fill('A side question');
     await page.getByRole('button', { name: 'Ask side question', exact: true }).click();
     await expect(page.locator('[role="dialog"] .message-text')).toContainText('Started:');
     expect((await api('workspace.snapshot')).messages).toHaveLength(n);
+    await page.getByLabel('Side question or helper task', { exact: true }).fill('A side question');
     await page.getByRole('button', { name: 'Run helper', exact: true }).click();
     await expect(page.getByText('Helper · complete', { exact: false })).toBeVisible();
     await page.getByRole('button', { name: 'Close dialog', exact: true }).click();

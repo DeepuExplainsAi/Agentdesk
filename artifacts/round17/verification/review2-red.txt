@@ -1,0 +1,70 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:431758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/round6-depth.test.ts (16 tests | 1 failed | 15 skipped) 5030ms
+   ↓ runs the real JSONL child through send/stream/queue/steer/stop/crash/restart/resume with persisted plan and tool events
+   ↓ bounds child output, timeout, invalid events and unsafe environment; never interprets shell text
+   ↓ downloads only locked bytes from a local fixture, refuses a mismatch and atomically replaces the destination
+   ↓ side questions and helpers do not insert chat history; proposals require explicit approval and portable import contains no provider secrets
+   ↓ enforces communication rules, tombstones deletion, and shared-task state transitions
+   ↓ extractively compacts above the context budget, preserving every original message
+   ↓ imports/exports real customer CSV with quotes/newlines, protects spreadsheet formulas and rejects malformed input transactionally
+   ↓ pins local catalog integrity and protects modified content on update/uninstall
+   ↓ creates revocable token calendar/webhook access, routine quiet-change metadata and failed-run retry
+   ↓ all validated commands share the CLI/HTTP/MCP registry; owner process and secret commands deny other roles; safe mode blocks process paths
+   ↓ persists queued work across a real store reopen and marks interrupted active turns recoverable
+   ↓ detects conventional executables and discovers fixed local model ports without probing arbitrary addresses
+   ↓ every literal UI command is in the validated script/API registry
+   ↓ roundtrips new local data in secret-free v3 backups while still accepting legacy v2 bundles
+   ↓ single-agent import recreates validated skill workspace files on a clean destination
+   × bounds a detached descendant holding runner pipes after the direct child exits 5027ms
+(node:431787) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/import-preview.test.ts (7 tests | 1 failed | 6 skipped) 46ms
+   ↓ preflights every import record without writing and revalidates apply after the preview
+   ↓ previews and restores skills with duplicate agent assignments exactly once
+   ↓ refuses cross-record managed skill destination collisions during preview, before any write
+   ↓ preflights selected dependencies and restores only reviewed selected records
+   ↓ rejects imported defaults with an invalid timezone or an agent limit below the reviewed count
+   ↓ rejects a selected routine result whose delivery was excluded, before writing
+   × imports old backups with orphaned routine results after an agent is deleted 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/import-preview.test.ts > imports old backups with orphaned routine results after an agent is deleted
+Error: Backup routine result delivery reference invalid
+ ❯ restoreWorkspace server/backup.ts:347:13
+    345|   for (const result of clean.routineResults)
+    346|     if (result.deliveryId && !byDelivery.has(result.deliveryId))
+    347|       throw new PublicError('Backup routine result delivery reference …
+       |             ^
+    348|   for (const row of byDelivery.values()) {
+    349|     for (const linked of [
+ ❯ selectedRestore server/backup.ts:551:28
+ ❯ server/backup.ts:575:5
+ ❯ Core.dispatch server/core.ts:499:25
+ ❯ Core.execute server/core.ts:472:63
+ ❯ tests/import-preview.test.ts:310:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/round6-depth.test.ts > bounds a detached descendant holding runner pipes after the direct child exits
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/round6-depth.test.ts:513:40
+    511| });
+    512|
+    513| it.skipIf(process.platform === 'win32')(
+       |                                        ^
+    514|   'bounds a detached descendant holding runner pipes after the direct …
+    515|   async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 21 skipped (23)
+   Start at  13:33:28
+   Duration  5.98s (tests 88%, import 8%, transform 3%)

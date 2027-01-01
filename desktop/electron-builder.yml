@@ -2,6 +2,8 @@ appId: local.agentdesk.workspace
 productName: AgentDesk
 asar: false
 npmRebuild: false
+# Packaging never publishes: release upload is a separate, explicit step, so no token is needed here.
+publish: null
 icon: desktop/assets/icon.png
 directories:
   output: desktop-installers

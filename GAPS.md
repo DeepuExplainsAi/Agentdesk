@@ -58,6 +58,8 @@ Local fixture evidence is now executable, not syntax-only. Fresh receipts and ex
 | R14-VISUAL      | 21 baseline captures from isolated source639f9b9; 21 candidate captures at1440/1024/390. Geometry/axe checks cover the candidate surfaces.                            | Captures are fixture evidence, not all-control coverage or external parity. Additional details/RTL checks are recorded separately.                                     |
 | R14-CHANNEL     | Core integration and routing contracts executed: atomic fan-out/replay, roots/assignments, frozen packets, resume; Unicode/literal-name regression added.             | No live-model routing certification. Broader fault injection across all restart/concurrent-send interleavings is not claimed.                                          |
 | R14-BROWSER     | Real local Chromium page fixture verifies visible reject-only consent, human exclusion, challenge reporting, private-popup adoption and profile refusal.              | No external-site/challenge-solving acceptance; trusted host processes are not OS-isolated.                                                                             |
+| Runner leftover scan (macOS)      | `ps -axwwE` marker scan is implemented and its parser is unit-tested on Linux. The macOS variant test has not run on a Mac | Run `npx vitest run tests/runner-leftover-scan.test.ts --reporter=verbose` on a Mac; record in artifacts/r19-21/notes/c1-platform-runs.md. R19 C1 (open) |
+| Runner leftover scan (Windows)    | Windows has no environment scan for a turn's leftovers; CLI turns stay refused there. A Job Object or native helper is needed first. The refusal test has not run on Windows | Run the same command in PowerShell on Windows; record in artifacts/r19-21/notes/c1-platform-runs.md. R19 C1 (open) |
 | R14-TRACE-QUIET | Persistence/ordering/bounds/preview and quiet completion suppression integration pass. UI expansion checks use explicit persisted local fixtures.                     | No delivery to a real external push/messaging service tested; no hidden CLI reasoning/internal-action visibility promised.                                             |
 | R14-RUNTIME     | Fake-CLI pin/tamper/blocklist/activation/held-turn/rollback contracts pass; actual app and desktop compile.                                                           | Managed release registry intentionally empty; no real downloaded/native runtime release or installer acceptance. Custom executables remain host-trusted.               |
 | R14-MCP         | Loopback HTTP refresh before an actual fixture child, token isolation, target mismatch refusal and revocation pass; race/invalid-grant/network contracts included.    | No external authorization/account acceptance. Unsupported endpoints/bridges remain unavailable.                                                                        |
@@ -349,3 +351,451 @@ These refine existing gaps and do not supersede delivered checkpoint evidence.
 | Workflow canvas toolbar | Freehand drawing with persisted strokes — Coming soon, disabled                                              | R16 F follow-on drawing extension |
 | Workflow canvas toolbar | Shape nodes with persisted geometry — Coming soon, disabled                                                  | R16 F follow-on drawing extension |
 | Workflow output         | Background/native notification delivery distinct from the implemented foreground in-app notice — Coming soon | R16 K / notification pack         |
+
+## J–N capability boundaries
+
+Each disabled control below is intentionally unavailable; fixture tests are not external-service or native acceptance.
+
+| where                                                            | element                                                                                                                                                                                                                                                          | planned round            |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| <a id="jn-provider-runtime"></a>Providers registry/detail        | Runtime download/update, OAuth device-code/QR and ACP sign-in mapping: disabled until a verified installer and provider-specific protocol are configured. Registry labels are discovery data, not installed/connected claims.                                    | J runtime integration    |
+| <a id="jn-import-converters"></a>Workspace Import                | Folder/ZIP and cloud-export converters: disabled; only checksummed AgentDesk JSON backups have validated preview/apply.                                                                                                                                          | L import extension       |
+| <a id="jn-network-transfer"></a>Workspace Transfer               | Authenticated network wizard, pairing and live cross-installation transfer: disabled; no network transfer session exists. Local import/export is a separate feature.                                                                                             | L transfer extension     |
+| <a id="jn-key-files"></a>Vault API keys                          | Agent-readable API-key files and file-read grants: disabled. Encrypted saved values are not model-readable. Exact-origin owner-approved login fill remains separate.                                                                                             | L vault extension        |
+| <a id="jn-native-dock"></a>Agent dock / Dynamic Island settings  | Separate always-on-top native strip, display targeting, size/opacity, idle reveal and per-agent native toggles: disabled. R17 adds persisted in-app dock preferences, pointer reveal, completion/unread signals and an island preview; none is a native overlay. | M native dock            |
+| <a id="jn-commercial"></a>Billing / Invitations / Mobile Connect | Paid credits chart, reward payouts and native mobile QR pairing: disabled because payment/referral/pairing services are not configured. Local usage charts and browser device grants are not substitutes for these services.                                     | K/N account integrations |
+| <a id="jn-updates"></a>Updates / sidebar promotions              | Signed update channel, update download/restart/changelog feed, native store and browser-extension distribution: disabled until artifacts, signing and release metadata are supplied. Web assets update on rebuild only.                                          | N release integrations   |
+
+| where                                                    | element                                                                                                                                                                                         | planned round              |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| <a id="jn-skill-thumbnails"></a>Reviewed browser lessons | Individual skill activity thumbnails: disabled. Chat's explicit live-tab thumbnail is not attributed to a particular skill. Persisted/redacted per-skill capture provenance is not implemented. | Browser teaching extension |
+
+| where                                                  | element                                                                                                                                                                                    | planned round                      |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| <a id="jn-provider-model-switches"></a>Provider detail | Implemented in R17: retained independent model switches protect current, pending, default and backup assignments. This earlier gap is closed; vendor runtime boundaries above remain open. | J provider model-catalog extension |
+
+## R17 remaining acceptance boundaries
+
+The current sweep is tracked in `artifacts/round17/gap-matrix.md`. A working
+preview is not evidence of native or third-party acceptance. These rows do not
+waive the owner's requested build scope; incomplete required rows block a
+merge-ready claim.
+
+### Native companion surfaces
+
+| where          | unavailable element                                                           | reason / acceptance needed                                                                                                                                                                                                                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Agent dock     | Separate always-on-top desktop window, native placement and display targeting | No companion-window IPC/lifecycle integration exists. Web tabs cannot place windows above other applications. Interactive persisted in-app settings and preview are implemented; native launch and unsupported display/overlay choices are disabled. Installed-shell work and native interaction evidence remain required. |
+| Dynamic island | Native island rendering and OS display enumeration                            | Same native boundary. Multi-agent selection, size and opacity operate in the in-app preview only.                                                                                                                                                                                                                          |
+
+### R17 general and agent defaults
+
+| where             | unavailable element                                             | reason / acceptance needed                                                                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workspace General | Editable server logo and local-access restriction               | Existing controls remain disabled. No validated image storage pipeline or deployment-aware host-access switch is connected. A remote preview must not imply that a browser preference changes network exposure. |
+| Agent defaults    | Credit spending thresholds and permission to spend actual money | No application billing/metering authority exists. Disabled; numeric agent/concurrency limits, timezone, plan and steer defaults are separate working settings.                                                  |
+| Agent defaults    | Git commit attribution policy and automatic local-script grants | Runtime attribution policy is not configurable; unconstrained script access must not be enabled by a presentation-only preference. These remain disabled/separately host-controlled.                            |
+
+### Routine date timezone boundary
+
+The routine form uses browser-local time for its date input and defaults the
+schedule timezone to the browser timezone to avoid silently moving the selected
+day. Changing the timezone to a different zone can still change the calendar
+day used for recurring schedules, and the saved workspace default timezone is
+not applied to this form. A timezone-aware date editor and DST-boundary tests are
+needed; routine scheduling is PARTIAL rather than fully accepted.
+
+### R17 vault and profiles
+
+| where            | unavailable element                                                        | reason / acceptance needed                                                                                                                                                                                                                                          |
+| ---------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vault API keys   | Agent-readable secret-file grants                                          | The file action stays disabled. Need owner-confirmed, revocable per-agent file grants, exclusive managed writes, actual agent read-path integration, and leak/revocation tests. Existing encrypted storage and owner-mediated page typing do not grant file access. |
+| Vault catalog    | Crypto-specific item fields and count/type group                           | No reviewed crypto-secret schema or exposure contract is wired; there are no wallet operations. Existing login/card/contact/API-key storage must not be represented as crypto support.                                                                              |
+| Browser profiles | Editable user agent, viewport and proxy fields / profile inventory details | Existing shared/named/personal context assignment and encrypted state are real. Configuring a routing proxy requires integration with the request security boundary, not merely passing a browser option. These detail controls remain unbuilt.                     |
+
+### R17 storage and releases
+
+| where   | unavailable element                                | reason / acceptance needed                                                                                                                                                                                                                                                                                                                          |
+| ------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Storage | Active-log retention cleanup                       | Existing confirmed cleanup deletes only discarded files and old partial files, and reports actual freed bytes. It does not delete active audit/log history. Retention policy, safe rotation and an actual log-cleanup confirmation path are still required. Area totals are file-system inventory, not invented attribution of shared SQLite pages. |
+| Updates | Dated published-release changelog and channel feed | The chip now opens the real Updates page showing the checked-in version and local-development channel. No dated release feed is configured; the empty state says so. No release dates or availability are fabricated. Existing signed installer machinery remains operator-configured and unverified against a real release.                        |
+
+### R17 import formats and process reuse
+
+| where            | unavailable element                                             | reason / acceptance needed                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Import           | Third-party local folders/ZIP and cloud archives                | No source/export schema was provided and no converters exist. Only this product's checksummed but unauthenticated JSON backup format is accepted. Per-item selection is dependency-validated before apply.                                                                                                                                                                                                                        |
+| Transfer         | Network discovery, authenticated target choice, actual transfer | Three navigable explanatory steps show current step and disabled network operations. No scan, handshake, destination approval or data transfer is simulated.                                                                                                                                                                                                                                                                      |
+| Provider runtime | Long-lived multiplexed provider process reuse                   | Concurrent message/side/workflow triggers now share one provider execution lease and queued cancellation. This serializes direct turn children, but cannot prevent detached descendants or Windows child processes surviving handoff; single-shot adapters still start a child for each sequential turn. A persistent multiplexed session protocol is not implemented. Do not describe serialization as long-lived process reuse. |
+
+### R17 optional deltas
+
+| where           | unavailable element                                             | reason / next step                                                                                                                          |
+| --------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sidebar folders | Verified folder-local pinned ordering                           | Pin flag and folders exist, but no new acceptance claim for the comparator.                                                                 |
+| Routines        | Scheduled-only script preflight/no-wake marker                  | Needs constrained agent-folder execution and manual/webhook exclusion regressions.                                                          |
+| Notifications   | Kind/device/mute-window exceptions across joined servers        | Existing local rule controls are not a cross-server notification authority.                                                                 |
+| Updates         | Early-access rollout subscription per joined server             | Requires signed rollout/pause metadata, not a local toggle with no feed.                                                                    |
+| Voice           | Searchable per-agent voice assignments and bulk distinct voices | Current browser voice and agent enable/spoken-reply flags do not establish individual voice selection.                                      |
+| Instructions    | Shared on-disk agent instruction file across all direct paths   | Command-provider and demo-side-call shared instruction prefixes are now connected. No new on-disk instruction-file contract is implemented. |
+| Composer        | Tab/Shift-Tab multi-item list indentation                       | Existing non-list keyboard behavior is preserved; new selection-aware text editing remains unbuilt.                                         |
+| Desktop startup | Dedicated database-check progress window                        | Existing pre-server database integrity check is real; a separate startup progress window is not integrated.                                 |
+| Desktop updates | Pending-question automatic restart deferral, maximum one day    | Actual installer authority still needs a bounded pending-question deferral policy. No UI-only protection claim.                             |
+
+### R17 context visibility
+
+| where              | incomplete element                                | reason / acceptance needed                                                                                                                                                                                                                                                                                                                                |
+| ------------------ | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Long running chats | Real-browser observation of live compacting state | Retained provider policy and start/exit change events are implemented and unit-tested. The local extractive compaction may finish before the browser's snapshot request returns. A persisted lifecycle marker and a rendered branch alone do not prove visible progress during long work. No artificial spinner duration or live-browser PASS is claimed. |
+
+### Trust round — storage, security and runtime
+
+The current, named capability boundaries and the two inherited review
+fixes are tracked in [the trust-round matrix](artifacts/trust-round/gap-matrix.md).
+In particular, OS-store-only credentials, safe automatic database backups,
+legacy-state import, a persistent provider supervisor and comprehensive
+action permissions remain unavailable; SQLite/WAL and desktop key sealing do
+not satisfy those requirements by themselves.
+
+### Outstanding trust and control-audit failures
+
+| Where             | Element                                      | Status / dependency                                                                                                                              |
+| ----------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Command providers | Detached process-tree handoff                | Unavailable: needs race-free native containment across supported platforms and platform tests; process groups alone do not contain new sessions. |
+| Provider settings | Managed runtime lifecycle and health         | Unavailable: needs reviewed vendor artifacts/protocols and a persistent multiplexed supervisor with recovery.                                    |
+| Recovery          | Crash recovery, diagnostics and cancellation | Unavailable: needs crash-triggered recovery, retained rotating logs, unified redacted diagnostics and all requested cancellation paths.          |
+| Personal settings | Dynamic island opacity                       | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
+| Local settings    | Parallel threads per agent                   | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
+| Transfer          | Scan preview                                 | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
+| Provider demo     | Model selection                              | Unavailable pending investigation of HTTP 422 in the audit.                                                                                      |
+| Import            | Review selected items                        | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
+
+## Blueprint crosswalk, file 02 Action IDs (chunk 1 of 2)
+
+See `docs/blueprint-crosswalk.md`. Action IDs 1-250 checked: 0 [REAL], 0 [MOCK/STUB], 0 [MISSING], 250 [UNPROVEN]. Phase targets P1 16, P2 36, P3 187, P5 11. Reason for the zero REAL count: no identifier match exists between the spec and the repo, and the only control found (`conversation.header.model.search`) has no driving test. Chunk 2 (IDs 251-504) and files 00, 01, 03, 04 are not yet done.
+
+## Blueprint crosswalk, file 02 Action IDs (chunk 2 of 2)
+
+Action IDs 251-504 added to `docs/blueprint-crosswalk.md`. File 02 totals for all 504 IDs: REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 504. Phases P1 61, P2 38, P3 393, P4 1, P5 11. Same reason as chunk 1: no name match and no verified control with a driving test. Files 00, 01, 03 and 04 are not done.
+
+## File 00 inventory group 1 (items 1-100 of 281)
+
+Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 100. Phases P1 7, P2 7, P3 77, P4 1, P5 8. Next: items 101-200, then 201-281.
+
+## File 00 inventory group 2 (items 101-200 of 281)
+
+Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 100. Phases P1 15, P2 4, P3 75, P4 4, P5 2. Next: items 201-281.
+
+## File 00 inventory group 3 (items 201-281 of 281)
+
+Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 81. Phases P1 16, P2 3, P3 57, P4 1, P5 4. File 00 is complete at 281 UNPROVEN rows. Files 01, 03 and 04 are not started.
+
+## Crosswalk verification: section 1 (screens 1.1-1.8)
+
+Section 1 of file 02 (55 Action IDs) is verified in `docs/blueprint-crosswalk.md` with a Control path column on every row. Result: REAL 1, MOCK/STUB 4, MISSING 43, UNPROVEN 7. Control path: Yes 1, Partial 17, No 37. Needs a test queue: 6 rows. Screens 1.1 to 1.8 are all done. Sections 2-10 and file 00 are still Not checked (730 rows including file 00).
+
+The repo has no crash-loop recovery window, no mandatory update blocker, no screen-ask overlay, no server-setup helper and no quit HUD. Auth sign-in is a stub by design, with the message "Email sign-in is not connected".
+
+## Crosswalk verification: section 2, screens 2.1 to 2.6
+
+Verified in `docs/blueprint-crosswalk.md`: screens 2.1 (Application Topbar and Window Chrome, 10 IDs), 2.2 (Left Server Rail, 10 IDs), 2.3 (Workspace Navigation Sidebar, 29 IDs), 2.4 (Main Conversation Workspace, 65 IDs), 2.5 (Direct Conversation View, 3 IDs) and 2.6 (Multi-Thread Tabs, 2 IDs). That is 119 IDs. Result: REAL 0, MOCK/STUB 0, MISSING 93, UNPROVEN 26. Control path for the 119: Yes 12, Partial 53, No 54. Each MISSING row carries a build note (93 of 93). The window-chrome rule is applied to the minimize, maximize and close rows and to every row of screen 2.4.
+
+Screen 2.4 (65 IDs): REAL 0, MOCK/STUB 0, MISSING 49, UNPROVEN 16. Control path Yes 7, Partial 26, No 32. No 2.4 row is REAL: no product control in this screen is proven by a test that runs here. The e2e browser binary is not installed in this sandbox and cannot be downloaded from the allowed hosts, so six 2.4 rows cite e2e tests that were not run. The full-run log from an earlier session is no longer in the workspace.
+
+Corrections from reading the screen: the conversation composer textarea has no client length cap (the 12000 cap belongs to the question card's custom-text field, `src/components/Questions.tsx:160`); the server accepts message text up to 100000 characters (`shared/contracts.ts:14`). An optimistic message bubble exists (`src/components/Conversation.tsx:285-294`), and a retry button exists on a failed turn (`Conversation.tsx:853-863`). The gaps are the spec options that these controls do not offer, as listed in each row.
+
+Needs a test queue for file 02: 26 rows (6 from section 1, 20 from section 2). Seven 2.4 rows are UNPROVEN with an open question (ambiguous spec wording or ambiguous evidence) that needs a user decision (rows for `conversation.header.model.search`, `conversation.header.settings.toggle`, `conversation.search.open`, `conversation.search.close`, `conversation.timeline.stepgroup.toggle`, `conversation.composer.skill.pick`, `conversation.composer.teach.start`).
+
+Section 3 is verified below. Open after section 3: section 4 onward, and the decisions listed above.
+
+
+## Crosswalk verification: section 3, screens 3.1 to 3.6
+
+Verified in `docs/blueprint-crosswalk.md`: 3.1 Integrated Browser Full View and Pop-out Browser Window (18 IDs), 3.2 Browser Picture-in-Picture Floating Window and Controls Overlay (3 IDs), 3.3 Browser Dock Overlay Panel (4 IDs), 3.4 Floating Dynamic Island Overlay (9 IDs), 3.5 Desktop Edge Agent Dock Overlay (8 IDs) and 3.6 Native System Tray and Application Menu Bar (9 IDs). That is 51 IDs, one row each in printed order. Result: REAL 0, MOCK/STUB 0, MISSING 45, UNPROVEN 6. Control path Yes 7, Partial 16, No 28. Each MISSING row carries a build note (45 of 45).
+
+Screen-level absence, stated once here: the picture-in-picture window (3.2), the floating island (3.4), the monitor-edge overlay dock (3.5) and the tray submenus for computer use are not in the repository. The browser dock (3.3) exists only as the composer inside the browser pane. The desktop shell builds a tray with two items and sets no application menu, so the menu rows rest on framework defaults.
+
+No section 3 row is REAL. Every behaviour is either absent, or only provable in a browser or desktop run that this sandbox cannot start. Six browser-only or desktop-only rows are UNPROVEN and queued: the takeover row, the tray open and quit rows, and the three framework-default menu rows (zoom, developer tools, edit).
+
+Questions left open, not blocking section 4: (1) takeover: the spec says the agent "pauses awaiting agent browser tool until Done pressed", but the code refuses each agent call; does the agent wait or get refused? (2) tray open: does show without focus meet "restores and focuses"? (3) tray quit: is a keep-running preference required? (4) menu rows: is the framework default menu enough, or must the product build its own? Spec-to-code conflicts, to be resolved in the code and not by editing the spec: the 8,192-character address limit against the 2000-character contract, and the 25-tabs-per-profile limit against the 10-per-agent cap.
+
+Earlier stacking-pass values are recorded only where they touch a row, and they are not proof of it: the dock edge streak measured 211 px outside its container at 1440 in the red state and 0 in green; the Settings island preview measured 0 px at 1440 in green; the dock is hidden at 390. They are in the rows dock.strip.reveal and island.hide.
+
+Section 2 close-out: the 2.4 entry in this file (above) and the 2.4 totals in the crosswalk were already present; this section adds nothing to section 2.
+
+Open after section 3: section 4 onward, and the decisions listed above. Section 4 is authorised by the user; screen 4.1 IDs 1-20 are verified (see the section 4 entry below). Section 3 'Waiting for the go-ahead' is superseded.
+
+## Crosswalk verification: section 4, screens 4.1 to 4.8 (80 IDs)
+
+Running entry, updated per chunk. Screen 4.1 Workflows, IDs 1-20 verified (chunk commit "Section 4: screen 4.1, IDs 1-20"): MISSING 19, UNPROVEN 1, REAL 0. The one UNPROVEN row is workflow.versions.restore (queued; proving test: a browser press of Restore). Every MISSING row has a build note in the main table. IDs 21-40 verified (chunk commit 'Section 4: screens 4.1 to 4.3, IDs 21-40'): MISSING 18, UNPROVEN 2, REAL 0; the approval row is queued. IDs 41-60 verified (chunk commit 'Section 4: screens 4.3 to 4.5, IDs 41-60'): MISSING 20, UNPROVEN 0, REAL 0; no queue rows. IDs 61-80 verified (chunk commit 'Section 4: screens 4.5 to 4.8, IDs 61-80'): MISSING 20, UNPROVEN 0, REAL 0; no queue rows. Vault reset, wallet setup, deposit, limits and disconnect are absent (IDs 61-65); wallet and deposit need an external wallet service and stay UNPROVEN until run. Marketplace tabs and search exist with filter-chip, sort and breadcrumb gaps; the custom connection form lacks the extra fields and the Test Connection action (the MCP probe is on Integrations). Library folder and file-list controls exist, with gaps in views, folder tree, bulk actions and the preview pane. Search is a sidebar filter only; terminal is one-shot command jobs, not an interactive pane; usage has no workflows scope or savings card; there is no recap; remote desktop is text-only and off by default.
+
+Section 4 close-out (80 IDs, 4.1 to 4.8): REAL 0, MOCK/STUB 0, MISSING 77, UNPROVEN 3. Control path Yes 3, Partial 50, No 27. Every MISSING row has a build note (77 of 77). The three UNPROVEN rows are workflow.versions.restore (#234, queued), workflow.node.condition.configure (#246, the wording "Updates True and False branch port labels" is unclear) and workflow.node.approval.configure (#247, queued). The queue grew by 2 in section 4, to 34 rows in total.
+
+Decisions from the section 4 user answers, applied:
+- Tab cap (#179, browser.tab.create): spec 25 open tabs per profile; code 10 per agent (server/browser.ts L227-229). Gap row with build note. The target is the spec.
+- Navigate address length (#178, browser.address.navigate): spec 8,192 characters; contract cap 2,000 (shared/contracts.ts L369). Gap row with build note. The target is the spec.
+- Tray open (#217, tray.app.open): the item must show and focus the window; showing alone does not satisfy the spec. Classification is kept as it was.
+- Tray quit (#220, tray.quit): shutdown runs regardless. The spec defines no keep-running preference, and none is added.
+
+Open items for the user:
+- Tray open: the section 3 answer said the row "stays Partial"; the section 4 answer says it "stays as classified". The row keeps Control path Yes, because the section 4 answer supersedes section 3 answers 1 to 4. Please confirm.
+- Section 1 (accepted, not re-verified): its 43 MISSING rows carry no "Build:" label. Whether each one states what to build was not checked in this section.
+
+## Crosswalk verification: sections 5 to 8, screens 5 to 8.1 (59 IDs)
+
+Running entry, updated per chunk. Chunk 1 (IDs 306-325, commit "Crosswalk verification: sections 5 to 8, IDs 306-325"): MISSING 20, UNPROVEN 0, REAL 0. Chunk 2 (IDs 326-345, commit "Crosswalk verification: sections 5 to 8, IDs 326-345"): MISSING 20, UNPROVEN 0, REAL 0. Chunk 3 (IDs 346-364, commit "Crosswalk verification: sections 5 to 8, IDs 346-364"): MISSING 18, UNPROVEN 1 (sidepanel.close, queued), REAL 0. Row 217 (tray open, section 3) changed to Control path Partial in its own commit, "Crosswalk verification: section 4, ID 217 control path to Partial".
+
+Section 5-8 close-out (59 IDs): section 5 = 3, section 6 = 41, section 7 = 10, section 8 = 5. REAL 0, MOCK/STUB 0, MISSING 58, UNPROVEN 1. Control path Yes 1, Partial 30, No 28. Every MISSING row has a build note (58 of 58). The one UNPROVEN row is sidepanel.close (#362, Control path Yes): the close control is wired, but the spec's slide and subscription-pause clauses need a browser run. The queue grows by 1 to 35 rows; the proving test to add is tests/e2e/conversation-panels.spec.ts with one step that presses Close side panel. Four existing tests (workspace, round9-continuation, usage-accounting, round9-locales) press that button only as a setup step and assert no closed state; this was corrected in a citation pass after the first commit.
+
+Classification rule for the bundled web client (open decision, settled here): a spec clause counts as present only when product code performs the behaviour the spec names. The generic route for unmatched GET requests (server/index.ts L320) serves the application shell to every path; it is not evidence of the bootstrap retry, the slow-load prompt, the reload button or the pane tab keys. Those rows (#306, #308) are MISSING. The sign-in form (#307) is Partial because an email and password form exists, but the one-time code and enterprise redirect are absent. Framework behaviour is never REAL.
+
+Carry-over findings applied in the rows they touch:
+- Layers: the placed values (canvas 1, header 10, dropdown 20, panel 30, sheet 40, dialog 50, toast 60, tooltip 70) are in src/tokens.css L3-10 and read by src/layers.ts. Rows #344 and #348 cite them. This is not a re-verification of section 3 or 4.
+- Dialog and sheet layering: the shared dialog sits in the dialog layer; Depth.tsx L213 and L223 use the framework window.confirm, which is a framework default dialog and not an app control (#348).
+- Browser dock note: the browser pane in the side panel is the only browser surface in sections 5 to 8. Its reload button (SidePanel.tsx L753-758, key m437d0d63bfbd, "Reload page") is a browser refresh, not the web client's Reload Page action (#306).
+- Composer and question-card limits: the 12,000 figure does not appear in the spec file. The code has 12,000 on the direct-message composer (src/components/TeamDepth.tsx L169) and on the question card (src/components/Questions.tsx L160). The server text maximum is 100,000 (shared/contracts.ts L14). The side question textarea is 32,000 (src/components/ChatInsight.tsx L109), which matches the spec (#363). Open question for the user: which composer limit does the spec mean.
+- Takeover refusal: the takeover row is a section 3 row and is not in sections 5 to 8. It is not changed in this batch.
+
+Edge-rule applications: no row is REAL. Live model answers (#363), the payment half of the pricing and credits sheets (#310, #332), the MCP sign-in exchange (#347) and the desktop vault and cloud vault CLIs (#329, #330) are UNPROVEN for the live half or are MISSING because no code path exists; no live service was called. Undo for memory deletion (#358) is an inline control with a 300000 ms refusal (server/knowledge.ts L43) and no deferred purge timer (deletedMemories is only written, read and removed, server/knowledge.ts L36-46); the other named undo items have no undo at all.
+
+Stacking open item (unchanged from section 4): the help menu and the Settings page over it, and the side panel over the More menu, leave the newest surface behind per the stacking pass (4a152d6). Wording needs the user check before row #344 is closed.
+
+Locale: no new locale keys were added. No translations were added. Open items for the user:
+- Confirm row 217 (tray open) now Control path Partial, as the section 4 correction says.
+- Confirm the composer and question-card limit the spec means (see the carry-over above).
+- Confirm whether the Writer and Coach agent presets are wanted (#315).
+- sidepanel.close (#362): the proving test is not written yet; it needs a browser run.
+
+## Crosswalk verification: section 9, screens 9.1 to 9.4 (122 IDs)
+
+Running entry, updated per chunk. Each chunk is one commit touching only `docs/blueprint-crosswalk.md`.
+- 9.1 chunk 1, IDs 365-384 (commit `35a65bd`): queue +7.
+- 9.1 chunk 2, IDs 385-404 (commit `9dbe587`): queue +3.
+- 9.1 chunk 3, IDs 405-424 (commit `dd9cc4c`): queue +0.
+- 9.1 chunk 4, IDs 425-433 (commit `9e538fc`): queue +4.
+- 9.2 chunk 1, IDs 434-453 (commit `db5b8fb`): queue +4.
+- 9.2 chunk 2, IDs 454-465 (commit `5f9b7fa`): queue +3.
+- 9.3, IDs 466-481 (commit `36d89f9`): queue +1.
+- 9.4, IDs 482-486 (commit `e1cd432`): queue +0.
+- Phase correction, IDs 452 and 453 to P2 (commit `7edc398` for 452; the 453 change is in the close-out commit, see the head hash in the report).
+
+Section 9 close-out (122 IDs): REAL 1, MOCK/STUB 27, MISSING 72, UNPROVEN 22. Control path Yes 29, Partial 69, No 24.
+- 9.1 (69 IDs): REAL 1, MOCK/STUB 22, MISSING 32, UNPROVEN 14. Yes 15, Partial 40, No 14.
+- 9.2 (32 IDs): MOCK/STUB 5, MISSING 20, UNPROVEN 7. Yes 7, Partial 20, No 5.
+- 9.3 (16 IDs): MISSING 15, UNPROVEN 1. Yes 7, Partial 7, No 2.
+- 9.4 (5 IDs): MISSING 5. Yes 0, Partial 2, No 3.
+Every MISSING row has a Build note (72 of 72). Every UNPROVEN row states its open question, and each has a queue row (22 queue rows added). Every Yes or Partial row cites file:line (checked by script). Queue total is now 57 rows.
+
+Whole table after section 9: 486 verified. REAL 2, MOCK/STUB 31, MISSING 388, UNPROVEN 65. Control path Yes 52, Partial 236, No 198. Not checked: 18 (IDs 487-504). Section 10 has not been started.
+
+Stub by design (kept as stubs, reason shown in the row): the server admin rows 435-438 (server logo, signal server, remote content, server key; disabled with the server-admin reason at `Settings.tsx` L380-443), the remote desktop preview 462 (no host component in this build), and the transfer boundary 464 (no network transfer service).
+
+Edge-rule applications: no row is REAL except 367 (Show agent steps, a test presses it). Published or live-network features are UNPROVEN or MISSING: the owner transfer and remote update need a network host; the agent memory source needs an external account service; the channel routines and workflow runs need a model call or a routed channel. The Usage drill-down from the agent editor (481) is UNPROVEN, with a test to be written.
+
+Deviations found by this pass (values taken from code, not from the spec):
+- Agent title is capped at 200 characters (`AgentEditor.tsx:382`); the spec says 120.
+- Agent description is capped at 32,000 characters (`AgentEditor.tsx:391`); the spec says 2,000 for purpose and description.
+- Memory add is capped at 4,000 characters (`Knowledge.tsx:224`); the spec says 500.
+- Channel purpose is capped at 2,000 (`shared/contracts.ts:184`); the spec says a 32,000-character goal and instructions.
+- The agent Instructions panel saves every change with no counter or 32,000 cap (`SidePanel.tsx:421-427`).
+
+Phase note: 9.1 rows were drafted at P3 except row 429 (P2). Browser-related rows in 9.1 were not re-checked against the P2 rule in this pass.
+
+Locale: no new locale keys were added in section 9. No translations were added.
+
+Open items for the user:
+- Agent delete (row 472): the code is a hard delete with a confirm and no Undo (`App.tsx:1353-1368`). The spec describes a soft delete with an Undo toast. Which behaviour is wanted?
+- Caps (rows 467, 474, 482): keep the code values (title 200, description 32,000, memory add 4,000, channel purpose 2,000) or move them to the spec values (120, 2,000, 500, and a 32,000 goal)? The spec file cannot be edited.
+- Channel settings (rows 482-486): the whole channel settings panel is absent. The server already accepts an update with an id and checks the lead (`server/core.ts:885-887`), but no UI reaches it. Build it now, or defer?
+- Agent permissions (row 469): the sandbox, allowed folders, busy handling, notification level and provider session group is absent. The Permissions tab holds helper tools only. Is this group in scope for this build?
+- Experimental switch (row 465): it gates the Connections section, not the CRM and Email sidebar items the spec names. Which behaviour is wanted?
+- Stub-by-design rows 435-438, 462 and 464: confirm that they stay stubs for this build.
+- Phase check for 9.1: confirm the P2 rule for browser-related rows before the phase column is final.
+- E2E specs cited in these rows were read, not run, in this section pass.
+
+## Crosswalk verification: section 10, screens 10.1 to 10.3 (18 IDs)
+
+Chunk commits: IDs 487 to 498 (4284fb7), IDs 499 to 502 (253ded6), IDs 503 to 504 (513455d). Close-out commit: totals, queue, GAPS and PROGRESS.
+
+Counts:
+- 10.1 (12 IDs, 487-498): MISSING 12. Control path Yes 3, Partial 6, No 3. Phase P3 12.
+- 10.2 (4 IDs, 499-502): MISSING 3, UNPROVEN 1 (502). Control path Yes 1, Partial 3. Phase P2 2 (499, 502), P3 2 (500, 501).
+- 10.3 (2 IDs, 503-504): MISSING 2. Control path Yes 1, Partial 1. Phase P3 2.
+- Section 10: REAL 0, MOCK/STUB 0, MISSING 17, UNPROVEN 1. Control path Yes 5, Partial 10, No 3.
+- Every MISSING row has a Build note (17 of 17). The one UNPROVEN row (502) states its open question and has one queue row. Every Yes or Partial row cites file:line (checked by script). Queue total is now 58 rows.
+
+Phase: rows 499 and 502 are P2 because the 10.2 heading note limits the browser client to the Open Settings shortcut and excludes zoom where the browser manages it. The other 16 rows are P3 under the sections 1 to 9 default. Confirm this split (decision 8 below).
+
+Findings:
+- The Keyboard tab lists the nine registry actions (`shared/web-contracts.ts` L7-17): search, settings, agents, workflows, threads, usage, schedule, library, stop. It has no reset-one or reset-all control, so no 10.1 row meets the reset clause.
+- Only two registry actions match a spec ID: search (row 492, Mod+K) and settings (row 499). Six actions (agents, workflows, threads, usage, schedule, library) have no spec ID in 10.1. Stop is a spec 10.2 fixed binding that the registry makes customizable. Eleven of the twelve spec 10.1 commands have no registry entry.
+- The reserved list (`shared/user-behavior.ts` L30-45) blocks Mod+F, Mod+B, Mod+Shift+O and Mod+Shift+A. Those are the app's own hardcoded handlers, so the registry cannot rebind them and does not drive them.
+- Absent from code: askscreen (487), previous and next thread (489, 490), back and forward (495, 496), the Global Search overlay (492), the Mod+Slash shortcut sheet (498), and any desktop global accelerator (487).
+- IME guard missing on the send branch (503, clause 3): Enter during IME composition sends. The arrow-up and digit branches have the guard (`Conversation.tsx:1352`, `:1376`). Clauses 1 and 2 (send on the configured shortcut, newline fallback) hold in code.
+- Stop-all (500): the registry stop is Mod+Shift+X and interrupts the selected agent only (`App.tsx:290-292`). The spec default Command+Period is absent.
+- Server rail (501): no Mod+1 to Mod+9 handler. The rail is pointer-only (`App.tsx:652`).
+- Zoom (502): UNPROVEN. No product zoom chord in code. `desktop/main.ts` builds only the tray menu and sets no application menu, so zoom roles are framework defaults, not a product shortcut.
+- Quit guard (504): none on macOS. The Native settings row "Hold Command+Q to quit" is disabled with the soonNativeShell reason (`NativeSettings.tsx:191-199`). Command+Q comes from the framework default menu, not from a product shortcut.
+- Tests: no test presses any section 10 chord. The chord tests are unit tests of `shortcutErrors` and `keyChord` (`tests/round7-web.test.ts:146-156`) and an e2e library rebind to Mod+Alt+Y (`tests/e2e/round7.spec.ts:173-195`). `tests/e2e/round9-locales.spec.ts:48` presses Control+Shift+A inside a test that fails on the clean baseline (`round9-locales.spec.ts:21`), so that press has no passing run.
+- Browser or OS limits: Mod+T, Mod+N, Mod+W and Mod+R are browser-reserved, and the app's reserved list (`shared/user-behavior.ts` L30-45) refuses them. That refusal is a product rule, not a defect. Mod+Shift+O, Mod+Shift+A, Mod+F and Mod+B are not browser-reserved; the app reserves them itself (see the reserved-chords point above). A global Option+Space accelerator (487) needs the desktop host, which no test drives.
+
+Whole table after section 10: 504 verified. REAL 2, MOCK/STUB 31, MISSING 405, UNPROVEN 66. Control path Yes 57, Partial 246, No 201. Not checked: 0. The file 02 registry is complete (504 of 504 rows). The file 00 inventory (281 items) is not started.
+
+Stale text, not changed (the scope lock covers only the totals block and the queue heading): `docs/blueprint-crosswalk.md` L15 and L33 still describe sections 2 to 10 as queued.
+
+Locale: no new locale keys were added in section 10. No translations were added.
+
+Open items for the user:
+1. Command set: should the Keyboard tab show the spec's twelve 10.1 commands, or the current nine registry actions? Six current actions have no spec ID.
+2. Reserved chords: keep Mod+F, Mod+B, Mod+Shift+O and Mod+Shift+A reserved, or move the app's hardcoded handlers into the registry so they can be rebound?
+3. Stop-all: keep Mod+Shift+X as the stop chord, or move to Command or Control + Period as the spec states?
+4. Quit guard (504): build the macOS hold and double-press guard now, or defer?
+5. Ask-screen accelerator (487): build the desktop global accelerator and capture overlay now, or defer?
+6. Zoom (502): verify the desktop host zoom path in a desktop run, or accept the framework defaults?
+7. IME guard (503): add the composition check to the Enter send branch? This is a product change and was not made in this documentation pass.
+8. Phase: confirm P2 for 499 and 502 only, and P3 for the other 16 rows.
+
+## Crosswalk verification: file 00, items 1 to 100 (part 1 of 281)
+
+Chunk commits: items 1 to 14 (a3dad3f), items 15 to 39 (d74fedd), items 40 to 52 (c578fca), items 53 to 69 (abf4eb7), items 70 to 72 (21ac970), items 73 to 100 (6737621). Totals commit: d35cb2d.
+
+Counts:
+- Items 1 to 100: REAL 0, MOCK/STUB 2, MISSING 96, UNPROVEN 2. Control path Yes 2, Partial 51, No 47. Phases P1 2, P2 14, P3 63, P4 2, P5 19.
+- Every MISSING row has a Build note (96 of 96). The two UNPROVEN rows (42 and 53) state their open question and have one queue row each (`inventory.42`, `inventory.53`). Queue total is now 60 rows.
+- Items 101 to 281 are not started. File 00 groups 2 and 3 are unchanged.
+- No product code, tests, locale keys, schemas or dependencies changed. No locale keys were added.
+
+Findings:
+- Installer, update and recovery (items 1 to 14): no NSIS script (desktop/electron-builder.yml L30-31), so items 1 to 7 are absent. The update path has the manifest, hash, HTTPS and owner checks (desktop/update-manager.ts L62-118, desktop/main.ts L128-129). The delta path, early-access channel, member permission, idle wait, minimum-version gate, managed-update lock and sibling notifier are absent.
+- Idle-restart blockers (item 11): 2 of 14 categories have code: the open question (desktop/update-manager.ts L148-149) and the concurrent update guard (L106, L137). The earlier working note said 1 of 14; this check shows 2.
+- Windows and overlays (items 15 to 39): one main window with hide-to-tray (desktop/main.ts L180-195, L220-225). No detached, PiP, dock, island, screen-ask, computer-use, offscreen or recovery window. The tray has Open workspace and Quit only (L232-233). Notifications exist (L166-172) without masking or click-to-focus.
+- Browser (items 19 to 23, 31, 34, 35, 68): browser work runs server-side through Playwright with a screenshot stream (server/browser.ts L279). No download handoff (L667), console diagnostics, cookie banner handling, scrollbar injection, per-profile partition or native child view. Browser items are P2.
+- Startup (items 29, 30, 43, 51): the integrity check throws on failure (server/db.ts L14-15) with no window. No crash-loop, metadata-recovery or soft-delete screen.
+- Sign-in and onboarding (items 44, 46, 53): the emailed-code step is disabled with a stated reason (src/components/Onboarding.tsx L140-143). That is intentional and is reported, not changed. Welcome-back, AI strategy and consent, and computer-use steps are absent. Terms and Privacy are disabled (L68-72). Item 53 holds in code and has no test.
+- Pricing (items 49, 80, 92): src/components/ServerPricing.tsx is a Coming soon preview with Monthly and Yearly choices and no checkout (row 49 is MOCK/STUB). Hosted provisioning and the upsell are absent.
+- Workspace screens (items 55 to 68): the conversation header has no Idle label, effort selector or detach button (src/components/Conversation.tsx L370-450). Approval cards are absent. Dashboard is a Coming soon stub (row 63, MOCK/STUB). The other pages have partial controls, and their rows list the missing clauses.
+- Remote-desktop web server and remote control (items 69 to 72): nothing built. The Team page says the remote control preview creates neither relay nor host pairing (src/components/Team.tsx L188).
+- Provider dialogs (items 81 to 91): the provider editor has display name, base URL, optional key and model IDs (src/components/Providers.tsx L361-467). Removing a provider deletes it at once with no confirmation (L444-446). The ACP editor, preset chooser, device-code dialog, use-app handoff and discovery dialog are absent.
+- Direct member chat (item 57): a text-only form with no attachments, encryption, skeleton or greeting (src/components/TeamDepth.tsx L165-183).
+
+Decisions needed from the user:
+1. Provider removal (item 89): add a confirmation step? Removal is immediate today.
+2. Language wheel (item 42): run it in a browser at 390 and desktop widths to settle scrolling and the localized preview?
+3. Onboarding provider link (item 53): which test should press Connect your model provider?
+4. Native update rows (item 98): keep the disabled rows until the update path is built?
+5. Zero-server screen and reconnect overlay (items 50 and 52): build now, or in a later phase?
+
+Locale: no new locale keys. No translations were added.
+
+## Crosswalk verification: file 00, items 101 to 200 (part 2 of 281)
+
+Chunk commits: items 101 to 111 (bc724f0), item 110 control path (a8e28ce), items 112 to 122 (4b49abb), phase fix for items 101, 114 and 131 (58e40dd), items 123 to 149 (1cb13b1), items 150 to 175 (ae78b43). Items 176 to 200 rows, the control path check for 15 rows and the group totals are in commit 609daf3. That commit covers three things, so it is not split by item. Its message names items 101 to 200.
+
+Counts:
+- Items 101 to 200: REAL 0, MOCK/STUB 0, MISSING 100, UNPROVEN 0. Control path Yes 17, Partial 51, No 32. Phases P1 5, P2 12, P3 80, P4 1, P5 2.
+- Every MISSING row has a Build note (100 of 100). There are no UNPROVEN rows, so part 2 adds no queue rows. The queue stays at 60 rows.
+- Items 201 to 281 are not started. Group 3 keeps its 81 placeholder rows. Group 1 (items 1 to 100) is unchanged by this part. The group 2 line in the earlier group summary (above) is superseded by this entry.
+- No product code, tests, locale keys, schemas or dependencies changed. No locale keys were added, so no translations need review for this part.
+
+Control path rule used in part 2: Yes when the named dialog, popover or menu is reachable and its main actions run (absent clauses listed in the row). Partial when the named surface is missing or disabled, or only one part of it is reachable. No when no related control exists.
+
+Phase changes from the placeholder (23 rows; each row states its cause):
+- P1 to P3, because the item is not one of the P1 backbone items (docs/blueprint-crosswalk.md L20): 101, 114, 131, 138, 148, 149, 150, 152, 153, 154, 156.
+- P4 to P3, because the item is a flow, not layout or theme: 123, 155.
+- P3 to P5, because workspace restore is a recovery path: 110.
+- P5 to P2, because the item is a marketplace item: 133.
+- P3 to P2, because the item is a marketplace, browser proxy, browser sign-in or extension sign-in item: 132, 135, 136, 139, 140, 174, 199.
+- P4 to P1, because the vault is a P1 backbone item: 162.
+- Kept as placeholder: P1 for 163, 164, 165 and 197 (vault); P5 for 166 (passkey owner recovery); P4 for 177 (layout view mode); P2 for 173, 175, 190 and 200 (browser profile, sign-in, context menus).
+
+Findings:
+- Server lifecycle (items 101 to 111): no server delete, key regeneration, plan change, storage purchase, seat control or invoice edit. Pricing and licence choices are Coming soon previews with disabled fields (src/components/ServerPricing.tsx L9-83, L108, L114). The server key Change key button is disabled with the reason Coming with the server admin console (src/components/Settings.tsx L438-439). The What's New dialog is absent; the changelog page shows an empty state (src/components/WebFeatures.tsx L902). The workspace export and import has a preview and item selection, but no component selection on export and no duplicate-name resolution on import (item 110).
+- Agents, roles and routines (items 112 to 122): the channel create dialog has no title or instructions field. The skills manager has no local folder install, repair or manifest preview. Delete history replaces messages with tombstones and does not purge (src/components/WebFeatures.tsx L811-830). Agent delete has no undo. Member actions have no remove, revoke-invite or seat step. Roles are a static four-role grid (src/components/Team.tsx L80-135). Routines have no hour-window or weekday pickers and no discard guard. The permission levels do not exist: the options in src/components/AgentEditor.tsx L298-312 are avatar eye styles.
+- Conversation, search and media (items 123 to 131): there is no command palette, only the sidebar search (src/App.tsx L763-764). Single-message delete has no UI caller (server/core.ts L1338-1350). No library file delete exists. The storage cleanup dialog (src/components/WebFeatures.tsx L112) deletes only managed trash and stale partial files, so it does not prove item 125. No artifact preview, subagent waterfall, lightbox or year-in-review exists. The approval modal has no expandable payload and no hold-to-confirm. The credits explainer is absent; the help topic is plain text.
+- Marketplace, skills, MCP and connectors (items 132 to 149): the external messaging form supports telegram, slack, discord and webhook (src/components/Reach.tsx L366-446; shared/reach-contracts.ts L39). It has no pairing, guild, orchestrator, bot-token wizard or phone link. The one-time code in Reach.tsx L249 is the browser extension code, a different flow. The stdio MCP form has name, absolute path, arguments and a test; it has no environment list or working directory, and there is no HTTP MCP transport. The MCP OAuth form has no client secret, scopes or relayed redirect copy. No SSO, SCIM, device code, password manager or CLI integration exists in code.
+- Email, CRM, publish, workflow import and vault (items 150 to 166): the mailbox connection is manual, with the status IMAP / SMTP local protocol-fixture tested; real servers untested (src/components/LocalData.tsx L567-617). No discovery, OAuth, alias, rename, unlink or signature exists. The CRM page holds local customers only, with payments disabled (LocalData.tsx L46-64). There are no plan, payment or invoice records. Customer delete calls customer.delete with no confirmation (LocalData.tsx L217). Publish has no passphrase or unpublish (src/components/WebFeatures.tsx L264-320). Workflow import creates the workflow at once from the file (src/components/Workflows.tsx L1472-1484). The vault has Login, API key, Contact and Card types with a masked secret input (src/components/Knowledge.tsx L912-915, L955). It has no copy protection, CSV import, agent grants, step-up approval, payment link or wallet.
+- Voice, credits and browser (items 167 to 175): the speech-engine rows are disabled with the soonVoice reason (src/components/Settings.tsx L743, L753, L763, L779). Only the browser voice choice and speed are enabled. The credits transfer, vouchers and checkout are absent; Buy credits opens a preview (src/App.tsx L607; src/components/AccountPreviews.tsx L43-47). The browser profile card deletes at once with no confirmation and no clear-data step (src/components/WebFeatures.tsx L793). No proxy dialog and no HTTP sign-in dialog exist.
+- Menus and popovers (items 176 to 200): present are the server rail and server menu (src/App.tsx L593-650), the sidebar filter and sort with Clear filters (L700-800, L1104), the agent row menu (L972-1035), the pinned messages popover (src/components/Conversation.tsx L451-491), the composer @ mention and the attach and teach menu (L1346, L1480-1532), the model picker with provider navigation (L417-515), the notification rules editor (src/components/WebFeatures.tsx L646-682), and the agent dock (src/App.tsx L1288). Absent are the rail context menu, restart and leave, per-agent mute, channel pin and delete, the rail customization, split panes, browser context menus, library row menus, the email and CRM menus, the canvas context menus, and the snooze menu for extension sign-in.
+- Notification preferences: saved quiet hours and rules are evaluated (shared/user-behavior.ts L57-80; server/push.ts L64). The quick mute durations (15 min, 1 hour, Until resumed, Mute forever) are absent, so item 198 is MISSING.
+- Disabled controls left as they are (intentional, with reasons; not changed): Change key (Settings.tsx L438-439), Billing country and Tax ID (ServerPricing.tsx L108, L114), the speech-engine rows (Settings.tsx L743-779), Connect payments (LocalData.tsx L64), Publish static folder (WebFeatures.tsx L320), the Dashboard button (Dashboard.tsx L8-11), Join the community (App.tsx help menu).
+
+Decisions needed from the user:
+1. Server removal (item 101): move files to the OS Trash, or use a soft-retention window? If retention, how many days?
+2. Permission levels (item 122): does the product need Workspace, Ask and Full Access levels with a widening warning, or does the server permission gate already cover this? If the levels are needed, which one is the default?
+3. Vault secret fields (item 162): what copy protection do you want (no copy, copy with a timer, or masked-only)?
+4. Out-of-scope check: are payment-linked vault items (165), the crypto wallet (166), the phone link (145) and the company SSO (141) in scope for this product at all?
+5. Storage, credits and seats (items 103, 104, 105, 170 to 172): these need a billing backend that the repository does not have. Build later, or leave as Coming soon?
+
+Locale: no new locale keys. No translations were added.
+
+## Crosswalk verification: file 00, items 201 to 281 (part 3 of 281)
+
+Commits: rows for items 201 to 281 with group totals (one commit), then this close-out (a second commit). The row commit hash is in the final report.
+
+Counts:
+- Items 201 to 281: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Control path Yes 0, Partial 50, No 31. Phases P1 17, P2 5, P3 53, P4 0, P5 6.
+- Every MISSING row has a Build note (68 of 68). Each of the 13 UNPROVEN rows names its open question and has one queue entry: inventory.204, 213, 234, 242, 243, 244, 247, 248, 250, 255, 261, 263, 267. The queue grows from 60 to 73 rows.
+- Items 1 to 281 are now complete (1 to 100, 101 to 200, 201 to 281). File 00 has no "Not checked" rows.
+
+Phase corrections against the phase rules (rows changed from the placeholder): 202 P1 to P3 (the placeholder matched "encrypt", which is not a P1 backbone term); 227 P3 to P5 (stall watchdog); 254 P5 to P3 (repository connector is not an installer, update, recovery, watchdog or performance term); 259 P3 to P5 (exit watchdog); 264 P4 to P1 (credential store is a vault term; P4 is layout and theme); 275 P3 to P5 (machine alert monitor and performance).
+
+Searches run before absence was recorded: each absent clause was searched in src, server, desktop and shared, case-insensitively, with a second narrower search. Worker and socket clauses (rows 218 to 227 and 228 to 241) used the search for worker_threads, new Worker(, named pipe, unix socket and .listen(; the only listener in server, desktop or shared is server/index.ts:327. The OAuth callback clause (231 to 233) was searched in server, desktop and shared for listen and redirect; no receiver exists.
+
+Not grade-level evidence: rows that rest only on a file or line hit (for example 218, 226 and 260) are graded on the clause that is absent, not on a full read of the named file. Rows 213, 234, 242 to 244, 247, 248, 250, 255, 261, 263 and 267 stay UNPROVEN until the queued test or check is read.
+
+Working tree at pre-flight: local HEAD was 1659170, which is an ancestor of origin, and the working tree held about 125 uncommitted changes against it. HEAD was moved to origin (29996ab) with a mixed reset; the working tree content was kept, and the pre-reset state is saved as a local backup commit, 402ee22. After the reset, the tracked files match origin and the only changes are untracked. The document work for this part was done in a clean clone of origin, so no local product change was committed.
+
+No product code, tests, locale keys, schemas or dependencies changed. No locale keys were added, so no translations need review for this part.
+
+## Crosswalk verification: spec files 01, 03 and 04 (MASTER batch)
+
+Scope: spec file 01 (117 rows, sections 1 to 8), spec file 03 (127 rows, sections 1 to 5) and spec file 04 (100 rows, sections 1 to 10). Each row is graded on every clause it states. A row is MISSING when any clause is absent, REAL only when an existing test drives the behaviour, and UNPROVEN when the check needs a live service or a browser-only control. No product code, tests, locale keys, schemas or dependencies changed. The spec values are the target; no spec was edited.
+
+Commits (rows and totals per file; the file 01 correction is separate):
+- File 01 rows: 7b789f0, 8c6d207a, f1572989, f9dfd8ce and 256e7fb (totals). Phase B correction: e7658c4 (row 66 is Partial, and the file 00 item 230 evidence was corrected).
+- File 03 rows: 39a4f8f (sections 1 and 2), 1c1334e (section 3), fd9decf (sections 4 and 5), ec181c7 (totals). Row 9 build note: cba9d7d.
+- File 04 rows: 8c4203f (sections 1 to 3), 252a70d (sections 4 and 5), 8d0665c (sections 6 to 8), f83495d (sections 9 and 10, with totals).
+
+Totals:
+- File 01 (117 rows): REAL 0, MOCK/STUB 0, MISSING 110, UNPROVEN 7 (rows 16, 68, 76, 84, 92, 93 and 97). Phases P1 37, P2 30, P3 40, P4 0, P5 10. Control path Yes 0, Partial 52, No 65.
+- File 03 (127 rows): REAL 0, MOCK/STUB 0, MISSING 127, UNPROVEN 0. Phases P1 62, P2 4, P3 49, P4 5, P5 7. Control path Yes 1 (row 9), Partial 85, No 41.
+- File 04 (100 rows): REAL 1 (row 37), MOCK/STUB 0, MISSING 99, UNPROVEN 0. Phases P1 12, P2 16, P3 54, P4 0, P5 18. Control path Yes 1 (row 37), Partial 43, No 56.
+
+Findings, file 01:
+- Only the main window is created hidden (desktop/main.ts:186). No offscreen window host exists.
+- The browser tab idle unload defaults to 300,000 ms (server/browser.ts:598-610). The spec's 120-second freeze threshold is not applied.
+- Vault fill accepts http as well as https (server/browser-login.ts:25), so the secure-scheme clause is absent.
+- The single-instance lock (desktop/main.ts:24-30) and the before-quit hook (desktop/main.ts:31) exist. No deep-link router, protocol handler or teardown priority registry exists.
+- No worker thread and no WebSocket server exist; only server/index.ts:327 listens. The messaging gateway is a client, not a server.
+- The routine calendar feed exists (routines.ics at server/index.ts L176-181 and server/routine-depth.ts L32). The absent part is the loopback listener and the pinned port. Row 66 is Partial. An earlier statement that no ICS feed existed was wrong and was corrected at e7658c4.
+- Six runner idle and client timings (row 97) stay UNPROVEN until a test runs them.
+
+Findings, file 03:
+- The database holds seven real SQL tables (server/db.ts L16-50: migrations, documents, messages, deliveries, auth_users, auth_sessions and audit_log). Other collections live in documents. None of the spec's table names exists. The schema version is 3 (server/db.ts L36), not 1. Engine settings are WAL, foreign keys and a 5,000 ms busy timeout (server/db.ts L13). No SQL authorizer, statement caps or event log exist.
+- The context window default is 16,000 with a range of 1,024 to 1,000,000 (shared/contracts.ts L40). The spec sets a 200,000 default and a range of 100,000 to 1,000,000. The values conflict.
+- Row 9 (migrations log) is MISSING with code path Yes. The table exists, but applied_at is INTEGER where the spec says TEXT. The Build note names the spec value.
+- Present and tested by the file: desktop window restore, launch at login and the quit guard (desktop/main.ts L23-32, L163-164, L184-196). Found in the UI: task and browser sound toggles (src/components/Settings.tsx L694-697), dock auto-hide (shared/surfaces.ts L10) and sidebar state (src/App.tsx L127-128, L187). The rest of sections 3 to 5 is MISSING or No.
+- The vault item type (server/knowledge.ts L162-165) has no login, card or billing types.
+
+Findings, file 04:
+- REAL 1: the provider classifier maps HTTP 500 and above to unavailable and keeps the provider body out of the stored message (server/providers.ts L340; tests/provider-failure-neutral.test.ts L7-13).
+- Provider 401, 403, 429 and usage-limit bodies are classified, and existing tests drive them (server/providers.ts L329-340; tests/c2-limit-message.test.ts; tests/r20-8g-rate-limit.test.ts). Absent: the provider token refresh, the missing-license notice, Retry-After parsing, jitter, the usage-limit gate and the cooldowns.
+- No provider failover exists. server/providers.ts L696 refuses automatic failover after tool activity, and backup models are stored but never promoted.
+- Compaction is an extractive summary with no provider call (server/compaction.ts L5). It triggers at 75 percent of the budget (L15), not 80 percent, and has no circuit breakers.
+- Process groups are killed with SIGKILL directly (server/runner.ts L380; server/provider-pool.ts L156 and L343). No graceful signal precedes the kill.
+- Startup recovery is absent: no attempt record, crash-loop gate, recovery window, schema-version refusal, stall watchdog or graphics breaker (file 04 rows 9 to 22).
+- Messaging: the gateway client closes the socket on a missed acknowledgement (server/messaging.ts L562-568), but it has no reconnect schedule and no close-code handling. The phone-bot poller has no 409 handling (server/messaging.ts L432-437).
+- Mail: the socket timeout is 10,000 ms (server/mail.ts L42, spec 20,000 ms). The read limit is 2,000,000 bytes (server/mail.ts L33, spec 5,242,880 bytes).
+- Browser: the navigation timeout is 15,000 ms (server/browser.ts L795-799, spec 10,000 ms). The idle background unload is 300,000 ms (server/browser.ts L598-610, spec 900,000 ms). Downloads are refused (acceptDownloads false, server/browser.ts L667).
+- Updater: the pending version is kept across restarts (desktop/update-manager.ts L123-170), with no attempt counter, cache purge or phase watchdogs. Updates run only in packaged builds (desktop/main.ts L111).
+- Absent entirely: credit media, partner media, the speech utility process, transcription, live voice, remote desktop, the proxy relay and a payment processor.
+
+Billing: the billing items (file 00 items 103 to 105 and 170 to 172, the billing row in file 03 section 5 and file 04 row 86) stay MISSING at P3. The repository has no billing backend, and "Coming soon" is the interim state.
+
+Open decisions:
+1. Provider failover: should backup models take over before any tool activity (file 04 row 50)? The code refuses automatic failover after tools, and backup models are never promoted.
+2. Context window default: the code uses 16,000 and the spec uses 200,000 (file 03). Which value is the target?
+3. Browser downloads: keep them refused, or enable them with the spec caps (file 04 row 69)?
+4. Remote desktop and live voice (file 04 rows 93 and 97 to 100): build them or defer them. Both are large and need a backend that the repository does not have.
+5. Billing backend (see above): build one, or keep "Coming soon" as the final state.
+6. UNPROVEN queue: architecture.16, 68, 76, 84, 92, 93 and 97 (file 01). Each needs its test or check run before it can be graded.

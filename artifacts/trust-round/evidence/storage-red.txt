@@ -1,0 +1,35 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:563269) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/storage-trust.test.ts (2 tests | 1 failed) 17ms
+   × applies migrations only in sequence and rolls back failed migrations without losing prior data 14ms
+   ✓ fails closed on a corrupt database without replacing the original file 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/storage-trust.test.ts > applies migrations only in sequence and rolls back failed migrations without losing prior data
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/storage-trust.test.ts:13:78
+     11|     store = new Store(dir);
+     12|     store.put('agents', { id: 'saved-agent', name: 'Preserved' });
+     13|     expect(() => store!.migrate(4, 'CREATE TABLE skipped_version(id TE…
+       |                                                                              ^
+     14|     expect(
+     15|       store.db.prepare("SELECT name FROM sqlite_master WHERE name='ski…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  14:24:38
+   Duration  194ms (transform 46%, tests 27%, import 20%, worker 6%)

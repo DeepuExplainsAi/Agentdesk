@@ -688,3 +688,166 @@ Source d29633c check **143tests/29filesPASS +format/type/build +138smoke0finding
 ### Final crawl/E2E totals correction (after actual suite exit)
 
 Source d29633c **33/33PASS52.2minutes**, no skips/retries. Final saved crawl report **172states/704enabled/142disabled/0failures41.8minutes**. Earlier699/140 was read while the report was still accumulating final state outcomes, NOT the final count. Use completed704/142 only. Full layout `/tmp/round8-layout-exact.log` now355lines through narrow viewport, all observed0. Desktop adapter/action-label and messaging screenshots reread fresh; corrected word boundaries visible, no new design. Exact source immutable since d29633c. Keep finalizing after matrix exit.
+
+## R17 combined settings/surfaces sweep — verification in progress
+
+The earlier counts above are historical, not this round's acceptance receipt.
+Work remains on the current session branch and draft PR #4. No merge or
+ready-for-review operation is authorized.
+
+Implemented locally in this pass: generation-authorized browser close completion;
+managed-skill destination collision preflight; bounded question announcements;
+validated encrypted named provider key accounts and per-agent exposed models;
+retained provider context policy and compaction lifecycle; per-provider execution
+serialization; retained model availability; effective timezone/agent/concurrency/
+plan/steer defaults; bounded memory retrieval and local background proposals with
+owner approval; shared dock/island event projection and persisted previews;
+promo dismissal and update-page route; dependency-validated import selection and
+separate three-step transfer explanation; storage attribution and real freed-byte
+reporting; experimental execution gating and remote address copy.
+
+Required work still incomplete is explicitly listed in
+[`GAPS.md`](GAPS.md#r17-remaining-acceptance-boundaries) and the
+[`R17 gap matrix`](artifacts/round17/gap-matrix.md). In particular, serialization
+is not persistent process reuse, a preview is not a native overlay, discarded-file
+cleanup is not active-log rotation, and encrypted key storage is not a plaintext
+agent-readable file grant. No merge-ready claim is made by this progress entry.
+
+Fresh full verification is running against the worktree; failed receipts are kept
+under ignored `.agentdesk/round17/`. Final head, hosted checks, complete layout/
+control results and fresh automated review dispositions remain pending.
+
+### R17 automated review follow-up — still incomplete
+
+The automated review on the previously pushed implementation returned twenty
+actionable inline findings and an execution-lease architecture issue. The
+follow-up patch contains targeted fixes and the dispositions table; one
+scheduling timezone boundary remains explicitly partial. Local format,
+351 unit tests, 37 offline contracts, web and desktop builds passed on the
+updated source; the full browser/layout/control sweep is still running. Earlier
+interrupted attempts are not passes. The existing OCR table describes older
+bytes, not the current worktree. Hosted checks and independent review of the
+follow-up head remain pending. No readiness claim.
+
+The second automated review found orphaned routine results and inherited runner
+pipes could block recovery, plus a portable path issue. Regressions reproduced the
+first two before correction; focused tests pass after the fixes. The interrupted
+browser sweep is not a pass. A new full-source sweep and a third automated review
+remain pending; required scope gaps and the absent private-value audit still block
+readiness.
+
+The third automated review identified test-fixture cleanup on a hang and a
+cancellation window before command spawning. The subsequent patch adds bounded
+fixture cleanup and guards cancellation both after compaction and before spawn;
+a direct pre-abort regression reproduced the spawn and passes after correction.
+Independent review of the subsequent patch remains pending, as do the full
+browser, layout and control results. The review-loop limit is reached; this is
+not a readiness claim.
+
+## Trust round
+
+The two inherited runner/context findings and migration-order regression are addressed with focused tests; required trust-round capabilities and full acceptance remain incomplete in `artifacts/trust-round/gap-matrix.md`.
+
+Runtime round: public model-list validation and history-revision races have focused regressions; process-tree containment, native runtime/browser surfaces and complete acceptance remain open.
+
+## R19 + R20 + R21 batch — plan (2026-12-03)
+
+Scope source: the batch message in this session. Naming: resolved. plans/feature-packs-r16-r25.md
+now calls its old PACK 4–6 "Plan PACK 4–6" and says they carry no R19–R21 ID. Feature list:
+artifacts/r19-21/feature-list.json. Each item: red test, green fix, commit, push, then its
+feature item is updated with passes and evidence.
+
+Closures first:
+
+- [ ] C1 Leftover scan on macOS and Windows. Test: a darwin-only test for the `ps` marker scan; a win32-only test for the stated Windows behaviour; the Linux test stays.
+- [ ] C2 Manual release of a held lease: one button, one command, actor recorded in the audit log. Test: command test for the record and the refusal to release for non-owners; a UI check in the browser.
+- [ ] C3 Save merges into the stored map. Test: a malformed row from another window survives a save (tests/browser-failed-messages.test.ts).
+
+R19 — runtime, browser, packaging:
+
+- [ ] R19-1 One provider process serves many turns; backoff restart; health state. Test: a fixture process reused across two turns, then killed to see the restart delay and the health value.
+- [ ] R19-2 Provider install, update, remove: checksum, temp dir, group kill, accounts kept. Test: a local fixture archive with a known checksum; a wrong checksum is refused; remove keeps accounts.
+- [ ] R19-3 Device-code sign-in with redacted logs. Test: a local fake device-code server; the code shows, polling stops, no token in logs. No real provider is called.
+- [ ] R19-4 Browser tabs as views with separate profiles; take-over; teach replay from a clean profile. Test: two-tab cookie separation and replay in a browser run.
+- [ ] R19-5 Build artefacts per OS, release feed, update defers restart while a question waits. Test: Linux artefact built here; Windows and macOS artefacts need their own hosts and are reported open.
+- [ ] R19-6 Analytics: anonymous install id, opt-in, one product number. Test: nothing is sent before opt-in; the number counts accounts with a successful turn. No external endpoint is contacted.
+
+R20 — parity and failure polish:
+
+- [ ] R20-7 Visual pass at 100% and 125%, screenshot per surface, viewed by eye.
+- [ ] R20-8 Failure behaviours a–h, one behaviour test each.
+- [ ] R20-9 Click-through on a fresh profile: every visible control pressed and recorded; each one fixed or made an honest Coming soon.
+
+R21 — trust spine:
+
+- [ ] R21-10 One append-only audit log: time, agent, surface, action, target, decision, outcome, redacted arguments. Test: a record for each risky action; UPDATE and DELETE refused.
+- [ ] R21-11 Permission gate in the main process: allow, ask, deny per agent and folder. Test: deny blocks and records; ask shows a prompt and records the answer.
+- [ ] R21-12 Diagnostics export with redaction, per-agent usage, what-did-it-do screen. Test: export contains no secret; the screen lists one turn.
+- [ ] R21-13 OS secure store, no secret in logs or errors, one vault line. Test: a secret-string scan of log and error output.
+
+Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx tsc --noEmit`, `npx prettier --check`, the init script basic check, the containment script.
+
+## Inventory crosswalk progress
+
+- Chunk 1 (file 02 Action IDs 1-250): docs/blueprint-crosswalk.md written. Totals: REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 250. Phases P1 16, P2 36, P3 187, P5 11.
+- Chunk 2 (IDs 251-504): not yet committed.
+- Files 00, 01, 03 and 04: not started. Phase definitions P1-P5 as given by the user.
+
+- Chunk 2 (file 02 Action IDs 251-504): written to docs/blueprint-crosswalk.md. File 02 totals: REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 504. Phases P1 61, P2 38, P3 393, P4 1, P5 11.
+
+- File 00 group 1 (items 1-100): appended to docs/blueprint-crosswalk.md. UNPROVEN 100. Phases P1 7, P2 7, P3 77, P4 1, P5 8.
+
+- File 00 group 2 (items 101-200): appended. UNPROVEN 100. Phases P1 15, P2 4, P3 75, P4 4, P5 2.
+
+- File 00 group 3 (items 201-281): appended. UNPROVEN 81. Phases P1 16, P2 3, P3 57, P4 1, P5 4. File 00 totals: UNPROVEN 281; P1 38, P2 14, P3 209, P4 6, P5 14.
+
+- Section 1 verification (file 02, 55 IDs): REAL 1, MOCK/STUB 4, MISSING 43, UNPROVEN 7. Control path Yes 1, Partial 17, No 37. Needs a test queue 6. Sections 2-10 and file 00 not yet checked.
+
+- Section 2 screens 2.1 to 2.6 (119 IDs): REAL 0, MOCK/STUB 0, MISSING 93, UNPROVEN 26. Control path Yes 12, Partial 53, No 54. Screen 2.4 (65 IDs): MISSING 49, UNPROVEN 16, no REAL row (no driving test runs in this sandbox). Needs a test queue 26 (file 02 total). Section 3 verified: IDs 1-51 (see the section 3 bullet at the end of this file).
+
+- Section 3 screens 3.1 to 3.6 (51 IDs, printed order): REAL 0, MOCK/STUB 0, MISSING 45, UNPROVEN 6. Control path Yes 7, Partial 16, No 28. Each MISSING row has a build note (45 of 45). Needs a test queue 32 (file 02 total; 6 added in section 3). Chunk commits ce90dfc (IDs 1-20), 6cbef1f (IDs 21-40), 1787dbd (IDs 41-51). Totals block recomputed from the table: File 02 REAL 1, MOCK/STUB 4, MISSING 181, UNPROVEN 318; verified 225 (Yes 20, Partial 86, No 119). Section 4 not started; waiting for the go-ahead.
+- Section 4 screen 4.1 Workflows, IDs 1-20 (chunk 1 of 4): MISSING 19, UNPROVEN 1 (workflow.versions.restore, queued), REAL 0. Control path Yes 2, Partial 16, No 2. Every MISSING row has a build note. Commit chunk: 'Section 4: screen 4.1, IDs 1-20'. Rows 21-80 pending.
+- Section 4 IDs 21-40 (chunk 2 of 4; 4.1 IDs 21-28, 4.2 IDs 29-39, 4.3 ID 40): MISSING 18, UNPROVEN 2 (workflow.node.condition.configure, workflow.node.approval.configure; the approval row is queued), REAL 0. Control path Yes 1, Partial 16, No 3. Commit chunk: 'Section 4: screens 4.1 to 4.3, IDs 21-40'.
+- Section 4 IDs 41-60 (chunk 3 of 4; 4.3 IDs 41-50, 4.4 IDs 51-55, 4.5 IDs 56-60): MISSING 20, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 7, No 13. No new queue rows. Commit chunk: 'Section 4: screens 4.3 to 4.5, IDs 41-60'.
+- Section 4 IDs 61-80 (chunk 4 of 4; 4.5 IDs 61-65, 4.6 IDs 66-70, 4.7 IDs 71-74, 4.8 IDs 75-80): MISSING 20, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 11, No 9. No new queue rows. Commit chunk: 'Section 4: screens 4.5 to 4.8, IDs 61-80'.
+- Section 4 complete (80 IDs, 4.1 to 4.8): REAL 0, MOCK/STUB 0, MISSING 77, UNPROVEN 3. Control path Yes 3, Partial 50, No 27. Queue 34 rows. Every MISSING row has a build note (77 of 77). Close-out covers the totals block, tray notes (#217, #220) and the build note for #251.
+- Section 5 (3 IDs, #306-308): MISSING 3, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 2, No 1. Build notes 3 of 3. Chunk 1 commit: 'Crosswalk verification: sections 5 to 8, IDs 306-325'.
+- Section 6 (41 IDs, #309-349): MISSING 41, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 20, No 21. Build notes 41 of 41. Chunk 1 covered #309-325; chunk 2 commit 'Crosswalk verification: sections 5 to 8, IDs 326-345' covered #326-345; chunk 3 commit 'Crosswalk verification: sections 5 to 8, IDs 346-364' covered #346-349.
+- Section 7 (10 IDs, #350-359): MISSING 10, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 6, No 4. Build notes 10 of 10.
+- Section 8 (5 IDs, #360-364): MISSING 4, UNPROVEN 1 (sidepanel.close, #362, queued), REAL 0. Control path Yes 1, Partial 2, No 2. Build notes 4 of 4.
+- Sections 5 to 8 close-out: 59 IDs, REAL 0, MOCK/STUB 0, MISSING 58, UNPROVEN 1. Control path Yes 1, Partial 30, No 28. Queue 35 rows.
+- Row 217 (tray open, section 3) Control path changed Yes to Partial, commit 'Crosswalk verification: section 4, ID 217 control path to Partial'.
+- Whole table after sections 5 to 8: 364 verified (REAL 1, MOCK/STUB 4, MISSING 316, UNPROVEN 43; Yes 23, Partial 167, No 174). Not checked: 140 (#365-504).
+- Section 9.1 (69 IDs, #365-433): REAL 1, MOCK/STUB 22, MISSING 32, UNPROVEN 14. Control path Yes 15, Partial 40, No 14. Chunk commits: 'Crosswalk verification: section 9.1 Personal Settings, IDs 365 to 384' (35a65bd), IDs 385 to 404 (9dbe587), IDs 405 to 424 (dd9cc4c), IDs 425 to 433 (9e538fc). Queue +14.
+- Section 9.2 (32 IDs, #434-465): MOCK/STUB 5, MISSING 20, UNPROVEN 7. Control path Yes 7, Partial 20, No 5. Chunk commits: IDs 434 to 453 (db5b8fb), IDs 454 to 465 (5f9b7fa). Queue +7.
+- Section 9.3 (16 IDs, #466-481): MISSING 15, UNPROVEN 1 (agentsettings.usage.inspect, #481, queued). Control path Yes 7, Partial 7, No 2. Commit 'Crosswalk verification: section 9.3 agent settings, IDs 466 to 481' (36d89f9). Queue +1.
+- Section 9.4 (5 IDs, #482-486): MISSING 5. Control path Yes 0, Partial 2, No 3. Commit 'Crosswalk verification: section 9.4 channel settings, IDs 482 to 486' (e1cd432).
+- Section 9 phase correction: #452 (7edc398) and #453 moved to P2, the sandboxed browser phase. #429 and #470 were already P2.
+- Sections 9 close-out: 122 IDs, REAL 1, MOCK/STUB 27, MISSING 72, UNPROVEN 22. Control path Yes 29, Partial 69, No 24. Every MISSING row has a build note (72 of 72). Queue 57 rows.
+- Whole table after section 9: 486 verified (REAL 2, MOCK/STUB 31, MISSING 388, UNPROVEN 65; Yes 52, Partial 236, No 198). Not checked: 18 (#487-504). Section 10 has not been started.
+- Section 10.1 (12 IDs, #487-498): MISSING 12. Control path Yes 3, Partial 6, No 3. Chunk commit 'Crosswalk verification: section 10.1 customizable shortcuts, IDs 487 to 498' (4284fb7). Queue +0.
+- Section 10.2 (4 IDs, #499-502): MISSING 3, UNPROVEN 1 (shortcut.fixed.zoom, #502, queued). Control path Yes 1, Partial 3. Chunk commit 'Crosswalk verification: section 10.2 fixed shortcuts, IDs 499 to 502' (253ded6). Queue +1. Phase P2 for 499 and 502.
+- Section 10.3 (2 IDs, #503-504): MISSING 2. Control path Yes 1, Partial 1. Chunk commit 'Crosswalk verification: section 10.3 specialized shortcuts, IDs 503 to 504' (513455d). Queue +0.
+- Section 10 close-out: 18 IDs, REAL 0, MOCK/STUB 0, MISSING 17, UNPROVEN 1. Control path Yes 5, Partial 10, No 3. Every MISSING row has a build note (17 of 17). Queue 58 rows.
+- Whole table after section 10: 504 verified (REAL 2, MOCK/STUB 31, MISSING 405, UNPROVEN 66; Yes 57, Partial 246, No 201). Not checked: 0. File 02 registry complete. File 00 inventory (281 items) not started.
+
+- File 00 part 1 (items 1-100 of 281): graded. REAL 0, MOCK/STUB 2, MISSING 96, UNPROVEN 2. Control path Yes 2, Partial 51, No 47. Phases P1 2, P2 14, P3 63, P4 2, P5 19. Every MISSING row has a Build note (96 of 96). Queue 60 rows (+2: inventory.42, inventory.53).
+- File 00 part 1 chunk commits: items 1-14 (a3dad3f), 15-39 (d74fedd), 40-52 (c578fca), 53-69 (abf4eb7), 70-72 (21ac970), 73-100 (6737621). Totals commit d35cb2d. Verification on d35cb2d: npx tsc --noEmit rc 0, 0 errors. npx vitest run at 11:19:51 UTC, 133.74 s: 190 files passed, 625 tests passed, 2 skipped (627 total), matching the baseline. The close-out commit changes docs only.
+- The earlier line "File 00 group 1 (items 1-100)" above records the placeholder state before part 1 and is superseded by this entry.
+- Items 101 to 281: not started.
+- File 00 part 2 (items 101-200 of 281): graded. REAL 0, MOCK/STUB 0, MISSING 100, UNPROVEN 0. Control path Yes 17, Partial 51, No 32. Phases P1 5, P2 12, P3 80, P4 1, P5 2. Every MISSING row has a Build note (100 of 100). Queue unchanged at 60 rows; part 2 has no UNPROVEN rows. 23 phases changed from the placeholder, each with a stated cause in GAPS.md.
+- File 00 part 2 chunk commits: items 101-111 (bc724f0); item 110 control path (a8e28ce); items 112-122 (4b49abb); phase fix for 101, 114, 131 (58e40dd); items 123-149 (1cb13b1); items 150-175 (ae78b43); items 176-200, the control path check and group totals (609daf3).
+- File 00 part 2 checks at 609daf3: npx tsc --noEmit rc 0, 0 errors, 17 s (11:53:30 UTC). npx vitest run 11:53:49 to 11:56:03 UTC, 134 s: 190 files passed, 625 tests passed, 2 skipped (627 total), rc 0, matching the baseline.
+- File 00 part 3 (items 201-281 of 281): graded. REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Control path Yes 0, Partial 50, No 31. Phases P1 17, P2 5, P3 53, P4 0, P5 6. Every MISSING row has a Build note (68 of 68). Queue 73 rows (+13: inventory.204, 213, 234, 242, 243, 244, 247, 248, 250, 255, 261, 263, 267).
+- File 00 inventory complete: items 1-281 graded, no "Not checked" rows. Spec files 01, 03 and 04 are not started.
+- File 00 part 3 commits: rows and group totals for items 201-281 (one commit), then this close-out (a second commit). Hashes are in the final report.
+- Pre-flight: local HEAD 1659170 was reset to origin 29996ab with --mixed. Working-tree content kept; pre-reset state saved as a local backup commit, 402ee22.
+
+- Spec file 01 (117 rows, sections 1 to 8): graded in five commits (7b789f0, 8c6d207a, f1572989, f9dfd8ce, 256e7fb) with the Phase B correction at e7658c4. MISSING 110, UNPROVEN 7 (rows 16, 68, 76, 84, 92, 93, 97), REAL 0, MOCK/STUB 0. Phases P1 37, P2 30, P3 40, P5 10. Control path Yes 0, Partial 52, No 65.
+- Spec file 03 (127 rows, sections 1 to 5): rows in 39a4f8f, 1c1334e and fd9decf; totals in ec181c7; row 9 build note in cba9d7d. MISSING 127, REAL 0, UNPROVEN 0. Phases P1 62, P2 4, P3 49, P4 5, P5 7. Control path Yes 1 (row 9, the migrations log, MISSING because applied_at is INTEGER where the spec says TEXT), Partial 85, No 41.
+- Spec file 04 (100 rows, sections 1 to 10): rows in 8c4203f, 252a70d and 8d0665c; sections 9 and 10 with totals in f83495d. REAL 1 (row 37, provider 500 to 599 classification, tests/provider-failure-neutral.test.ts), MISSING 99, UNPROVEN 0. Phases P1 12, P2 16, P3 54, P5 18. Control path Yes 1 (row 37), Partial 43, No 56.
+- Checks for the three files: row numbers run continuously; section counts equal the map for files 03 and 04 (file 01 counts sum to 117); every MISSING row has a Build note; every UNPROVEN row has a question and one queue entry (file 01 rows 16, 68, 76, 84, 92, 93, 97 queued as architecture.N); each totals block matches its rows; no row says "Not checked".
+- Legend: the blueprint legend now states that all five spec files are audited.
+- Typecheck: npx tsc --noEmit returned 0 errors after Phase C (which covers Phase B) and again after Phase D.
+- Full unit suite at f959404 (10:29:00 to 10:31:07 UTC, 126 s, exit 0): 190 files passed; 625 tests passed, 2 skipped (627 total). Matches the baseline; delegation 1440 did not fail in this run.
+- Re-run for the final record at aea2742 (14:00 to 14:01 UTC, 141 s, exit 0): 190 files passed; 625 tests passed, 2 skipped (627 total). Typecheck `npx tsc --noEmit` at 13:58 UTC returned exit 0 with no output. The earlier 10:29 run and this re-run agree.

@@ -1,0 +1,10 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+ ✓ tests/theming.test.ts (3 tests) 110ms
+ ✓ tests/surfaces.test.ts (3 tests) 35ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  12:45:52
+   Duration  571ms (tests 47%, import 34%, transform 16%, worker 3%)

@@ -1,0 +1,65 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:774137) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/import-preview.test.ts (9 tests | 1 failed) 358ms
+   ✓ preflights every import record without writing and revalidates apply after the preview 52ms
+   ✓ previews and restores skills with duplicate agent assignments exactly once 40ms
+   ✓ refuses cross-record managed skill destination collisions during preview, before any write 25ms
+   ✓ preflights selected dependencies and restores only reviewed selected records 54ms
+   ✓ rejects imported defaults with an invalid timezone or an agent limit below the reviewed count 53ms
+   ✓ rejects a selected routine result whose delivery was excluded, before writing 42ms
+   ✓ imports old backups with orphaned routine results after an agent is deleted 29ms
+   ✓ restores a surviving reassigned routine result whose old delivery was deleted 25ms
+   × selectively previews and restores version-2 backups without routine results 35ms
+(node:774152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/provider-preferences.test.ts (4 tests | 1 failed) 183ms
+   × validates named keys before saving, sequences names, assigns only exposed models and retains context size 115ms
+   ✓ retains the legacy 16000-token fallback for an existing agent without a stored window or provider policy 10ms
+   ✓ keeps a legacy agent context budget through backup preview and restore 40ms
+   ✓ keeps per-agent windows when toggling an unset provider policy 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/import-preview.test.ts > selectively previews and restores version-2 backups without routine results
+TypeError: bundle.data.routineResults is not iterable
+ ❯ selectedRestore server/backup.ts:578:38
+    576|       bundle.data.deliveries.map((row: { id: string }) => row.id),
+    577|     );
+    578|     for (const result of bundle.data.routineResults)
+       |                                      ^
+    579|       if (
+    580|         chosen.has('routineResults:' + result.id) &&
+ ❯ server/backup.ts:599:5
+ ❯ Core.dispatch server/core.ts:499:25
+ ❯ Core.execute server/core.ts:472:63
+ ❯ tests/import-preview.test.ts:400:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/provider-preferences.test.ts > validates named keys before saving, sequences names, assigns only exposed models and retains context size
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/provider-preferences.test.ts:112:61
+    110|       ),
+    111|     ).rejects.toThrow();
+    112|     expect(core.store.get<any>('providerPools', p.id).next).toBe(curso…
+       |                                                             ^
+    113|
+    114|     const other = await core.execute('provider.save', {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 11 passed (13)
+   Start at  15:14:13
+   Duration  1.40s (tests 48%, import 37%, transform 14%, worker 1%)

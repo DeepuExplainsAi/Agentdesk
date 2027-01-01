@@ -198,3 +198,90 @@ it('shows a clear chat error on rejected OpenRouter credentials without leaking 
   expect(m.text).not.toContain('do not echo');
   expect(m.text).not.toContain('offline demo');
 });
+
+it('protects the selected new-agent default when disabling, removing models or deleting', async () => {
+  const { registerSettings } = await import('../server/settings');
+  registerSettings(c);
+  const p = await c.execute('provider.save', {
+    name: 'Default local',
+    baseUrl: 'http://127.0.0.1:1/v1',
+    models: ['a', 'b'],
+  });
+  await c.execute('settings.update', { defaultProvider: p.id, defaultModel: 'a' });
+  await expect(c.execute('provider.save', { ...p, enabled: false })).rejects.toThrow('default');
+  await expect(c.execute('provider.save', { ...p, models: ['b'] })).rejects.toThrow('default');
+  await expect(c.execute('provider.delete', { id: p.id })).rejects.toThrow('default');
+  await c.execute('settings.update', { defaultProvider: '', defaultModel: '' });
+  await c.execute('provider.save', { ...p, enabled: false });
+  await c.execute('provider.delete', { id: p.id });
+  expect(c.snapshot().providers.some((row) => row.id === p.id)).toBe(false);
+});
+
+it('applies the same default and assigned-model protection to command providers before changing encrypted environment', async () => {
+  const { registerSettings } = await import('../server/settings');
+  const { registerRunner } = await import('../server/runner');
+  registerSettings(c);
+  registerRunner(c, s, r);
+  const input = {
+    name: 'Command default',
+    command: process.execPath,
+    args: ['--version'],
+    models: ['a', 'b'],
+    env: { TEST_SCOPE: 'original' },
+  };
+  const p = await c.execute('runner.save', input);
+  await c.execute('settings.update', { defaultProvider: p.id, defaultModel: 'a' });
+  await expect(
+    c.execute('runner.save', {
+      ...input,
+      id: p.id,
+      enabled: false,
+      env: { TEST_SCOPE: 'changed' },
+    }),
+  ).rejects.toThrow('default');
+  await expect(c.execute('runner.save', { ...input, id: p.id, models: ['b'] })).rejects.toThrow(
+    'default',
+  );
+  expect(JSON.parse(s.get('runner-' + p.id)!)).toEqual({ TEST_SCOPE: 'original' });
+  await c.execute('settings.update', { defaultProvider: '', defaultModel: '' });
+  await c.execute('agent.create', { name: 'Command teammate', provider: p.id, model: 'a' });
+  await expect(c.execute('runner.save', { ...input, id: p.id, models: ['b'] })).rejects.toThrow(
+    'assigned',
+  );
+});
+
+it('protects deferred HTTP and command assignments, including model-only switches and deletion', async () => {
+  const { registerRunner } = await import('../server/runner');
+  registerRunner(c, s, r);
+  const http = await c.execute('provider.save', {
+    name: 'Deferred HTTP',
+    baseUrl: 'http://127.0.0.1:1/v1',
+    models: ['a', 'b'],
+  });
+  const runnerInput = {
+    name: 'Deferred command',
+    command: process.execPath,
+    args: ['--version'],
+    models: ['a', 'b'],
+    env: { TEST_SCOPE: 'retained' },
+  };
+  const runner = await c.execute('runner.save', runnerInput);
+  const agent = await c.execute('agent.create', { name: 'Working teammate' });
+  // Hold the current pair without starting a provider process/network turn.
+  c.store.put('agents', { ...agent, status: 'working' });
+  for (const provider of [http, runner]) {
+    await c.execute('agent.update', { id: agent.id, provider: provider.id, model: 'b' });
+    const save = (extra: Record<string, unknown>) =>
+      provider.id === http.id
+        ? c.execute('provider.save', { ...http, ...extra })
+        : c.execute('runner.save', { ...runnerInput, id: runner.id, ...extra });
+    await expect(save({ enabled: false })).rejects.toThrow('assigned');
+    await expect(save({ models: ['a'] })).rejects.toThrow('assigned');
+    await expect(c.execute('provider.delete', { id: provider.id })).rejects.toThrow('assigned');
+    await save({ models: ['a', 'b'] });
+  }
+  expect(JSON.parse(s.get('runner-' + runner.id)!)).toEqual({ TEST_SCOPE: 'retained' });
+  c.store.put('agents', { ...agent, provider: http.id, model: 'a', status: 'working' });
+  await c.execute('agent.update', { id: agent.id, model: 'b' });
+  await expect(c.execute('provider.save', { ...http, models: ['a'] })).rejects.toThrow('assigned');
+});

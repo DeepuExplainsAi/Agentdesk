@@ -1,0 +1,18 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:774218) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/import-preview.test.ts (9 tests) 344ms
+(node:774233) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/provider-preferences.test.ts (4 tests) 187ms
+(node:774241) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/providers.test.ts (10 tests) 759ms
+   ✓ discovers models and streams a real compatible HTTP response 321ms
+
+ Test Files  3 passed (3)
+      Tests  23 passed (23)
+   Start at  15:14:27
+   Duration  2.55s (tests 59%, import 30%, transform 10%, worker 1%)

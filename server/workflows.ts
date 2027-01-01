@@ -7,6 +7,7 @@ import { uid } from './core';
 import type { Runtime } from './runtime';
 import { demoStream } from './runtime';
 import type { Graph, Workflow, WorkflowRun, WorkflowNode, Agent, Delivery } from '../shared/types';
+import { canvasGraphAllowed } from './canvas-limits';
 export function validateGraph(graph: Graph, depth = 0) {
   if (depth > 3) throw new PublicError('Workflow nesting exceeds three levels');
   for (const n of graph.nodes)
@@ -93,6 +94,16 @@ export class Workflows {
     });
     core.handlers.set('workflow.save', (input) => {
       validateGraph(input.graph);
+      // AUD-04-007-B: the canvas caps (node, edge, serialized size and title) are applied before anything is stored.
+      if (
+        !canvasGraphAllowed({
+          nodes: input.graph.nodes.length,
+          edges: input.graph.edges.length,
+          serializedBytes: Buffer.byteLength(JSON.stringify(input.graph)),
+          title: input.name,
+        })
+      )
+        throw new PublicError('Canvas is over its limits: up to 200 nodes, 400 edges and 1 MiB');
       const old = core.require<Workflow>('workflows', input.id);
       if (old.revision !== input.revision)
         throw new PublicError('Revision conflict. Reload the workflow before saving.');
@@ -122,6 +133,31 @@ export class Workflows {
         revision: w.revision + 1,
         updatedAt: Date.now(),
       });
+    });
+    // DLT-ACT-019: runs drawer. Search and filter runs; stop-all reuses workflow.stop for each active run.
+    core.handlers.set('workflow.runs.drawer.act', async (input: any) => {
+      const nameOf = (workflowId: string) => {
+        try {
+          return core.require<any>('workflows', workflowId).name ?? '';
+        } catch {
+          return '';
+        }
+      };
+      const matches = (run: WorkflowRun) => {
+        if (input.workflowId && run.workflowId !== input.workflowId) return false;
+        if (input.status && run.status !== input.status) return false;
+        if (!input.query) return true;
+        const q = String(input.query).toLowerCase();
+        return [run.id, run.workflowId, nameOf(run.workflowId)].some((v) => String(v).toLowerCase().includes(q));
+      };
+      const runs = core.store.all<WorkflowRun>('runs').filter(matches);
+      if (input.action === 'list')
+        return {
+          runs: runs.map((r) => ({ id: r.id, workflowId: r.workflowId, workflowName: nameOf(r.workflowId), status: r.status })),
+        };
+      const active = runs.filter((r) => r.status === 'running' || r.status === 'approval');
+      for (const run of active) await core.execute('workflow.stop', { id: run.id });
+      return { stopped: active.length };
     });
     core.handlers.set('workflow.delete', ({ id }) => {
       core.require('workflows', id);
@@ -222,7 +258,9 @@ export class Workflows {
       if (!['running', 'approval'].includes(run.status))
         throw new PublicError('This run has finished');
       this.controllers.get(id)?.abort();
+      // AUD-04-088-B: a step still running or waiting for approval ends as stopped; finished steps keep their state.
       for (const step of run.steps) {
+        if (step.status === 'running' || step.status === 'approval') step.status = 'stopped';
         if (step.deliveryId) {
           const d = core.getDelivery(step.deliveryId);
           if (d.status === 'running') core.onInterrupt?.(d.agentId, d.conversationId);
@@ -372,6 +410,14 @@ export class Workflows {
             c.store.put('runs', run);
             c.changed();
             return;
+          case 'asset':
+            // AUD-01-089: a static asset node outputs its configured asset reference.
+            if (!node.text.trim()) throw new PublicError('Add the asset reference for this step');
+            step.output = node.text;
+            break;
+          case 'image':
+            // AUD-01-089: the image generator needs a live image provider; none is connected in this build.
+            throw new PublicError('Image generation needs a connected image provider; none is connected');
           case 'output':
             step.output = node.outputMode
               ? node.text.trim()
@@ -381,8 +427,25 @@ export class Workflows {
             break;
           case 'agent': {
             if (!node.agentId) throw new PublicError('Choose an agent for this step');
+            // DLT-FEAT-10: an isolated-thread node runs in its own thread, one per workflow node.
+            const owner = c.store.get<any>('workflows', run.workflowId);
+            const isolated = (owner?.isolatedThreadNodes ?? []).includes(node.id);
+            let threadId: string | undefined;
+            if (isolated) {
+              threadId = `wf-thread-${run.workflowId}-${node.id}`;
+              if (!c.store.get<any>('threads', threadId))
+                c.store.put('threads', {
+                  id: threadId,
+                  agentId: node.agentId,
+                  name: `Workflow thread: ${owner?.name ?? 'Workflow'} / ${node.name}`,
+                  workflowThread: true,
+                  archived: false,
+                  createdAt: Date.now(),
+                });
+            }
             const d = c.enqueue({
               agentId: node.agentId,
+              conversationId: threadId,
               text: [node.text, input].filter(Boolean).join('\n\n') || 'Continue the workflow',
               clientMessageId: `${run.id}-${node.id}-${(run as any).attempt || 0}`.slice(0, 120),
               sender: 'workflow',

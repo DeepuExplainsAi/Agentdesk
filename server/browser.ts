@@ -1,10 +1,18 @@
-import { registerBrowserTeaching, recordingAttachment } from './browser-teaching';
+import { assertRecordingHasRoom, recordInteractiveStep, registerBrowserTeaching, recordingAttachment } from './browser-teaching';
+import { idleThresholdMs, reapCandidates } from './browser-reaper';
 import { browserProcedure, type BrowserProcedure } from '../shared/browser-teaching';
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
+import { coordinateAllowed, tabAllowed, typedTextAllowed } from './browser-bounds';
+import { openTabsInSameProfile } from './browser-tab-limit';
+import { openTabsList } from './browser-open-tabs';
 import type { Secrets } from './secrets';
 import { agentAccessLevel, currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
+import { profileIdForName } from './browser-partitions';
 import { publicFetch } from './network-policy';
+import { DownloadPolicy } from './download-policy';
+import { attachDownloads } from './download-handler';
+import { join } from 'node:path';
 import { PublicError } from './public-error';
 import { readFileSync } from 'node:fs';
 import type { Browser, Page, BrowserContext } from 'playwright-core';
@@ -24,6 +32,9 @@ export function validateBrowserUrl(value: string) {
     throw new PublicError('Only HTTP(S) pages without embedded credentials are allowed');
   return url.toString();
 }
+/** Idle background tabs unload after 15 minutes (spec file 04, section 4). */
+export const BROWSER_IDLE_UNLOAD_MS = 900000;
+
 export class BrowserService {
   cleanup: () => void;
   browser?: Browser;
@@ -42,9 +53,12 @@ export class BrowserService {
   captureEpoch = new Map<string, number>();
   lastUsed = new Map<string, number>();
   idleTimer: ReturnType<typeof setInterval>;
+  downloads = new DownloadPolicy();
   constructor(
     readonly core: Core,
     readonly secrets?: Secrets,
+    /** AUD-00-267: low system memory shortens the idle unload threshold from 900 s to 300 s. */
+    private readonly underPressure: () => boolean = () => false,
   ) {
     for (const tab of core.store.all<BrowserTab>('browserTabs'))
       if (tab.ephemeral) core.store.remove('browserTabs', tab.id);
@@ -147,10 +161,15 @@ export class BrowserService {
           url: recording ? tab.url : old?.url || tab.url,
           conversationId: recording ? cid : old?.conversationId || cid,
           recording,
+          startedAt: recording ? Date.now() : old?.startedAt,
           sessionId: recording ? uid('recording') : old?.sessionId,
           steps: recording ? [] : old?.steps || [],
         });
-        core.store.put('browserTabs', { ...tab, recording });
+        core.store.put('browserTabs', {
+          ...tab,
+          recording,
+          recordingStartedAt: recording ? row.startedAt : undefined,
+        });
         if (old?.recording && !recording && validScope) recordingAttachment(this, tab, row);
         return row;
       });
@@ -204,6 +223,8 @@ export class BrowserService {
       const lesson = core.require<any>('browserLessons', id);
       const tab = core.require<BrowserTab>('browserTabs', tabId);
       if (tab.agentId !== lesson.agentId) throw new PublicError('Lesson agent mismatch');
+      // Spec file 01 row 22: no replay on a tab that holds unsubmitted secret input.
+      if (this.captureProtected.has(tabId)) throw new PublicError('Replay paused during secure input');
       return this.replayProcedure(
         browserProcedure.parse({
           version: 1,
@@ -216,12 +237,27 @@ export class BrowserService {
         false,
       );
     });
+    // AUD-03-096-E: the open tabs list. Focus comes from the agent's focus record; PiP rectangles are not tracked yet.
+    core.handlers.set('browser.openTabs', () =>
+      openTabsList(
+        core.store.all<BrowserTab>('browserTabs').map((tab) => ({
+          id: tab.id,
+          agentId: tab.agentId,
+          url: tab.url,
+          focused: core.store.get<any>('browserFocus', tab.agentId)?.tabId === tab.id,
+        })),
+        (agentId) => this.contextKey(agentId),
+      ),
+    );
     core.handlers.set('browser.open', async ({ agentId, url }) => {
       core.require('agents', agentId);
+      // AUD-04-008: the tab cap counts the tabs in the agent's profile (dedicated or shared).
       if (
-        core.store.all<BrowserTab>('browserTabs').filter((t) => t.agentId === agentId).length >= 10
+        !tabAllowed(
+          openTabsInSameProfile(core.store.all<BrowserTab>('browserTabs'), agentId, (id) => this.contextKey(id)),
+        )
       )
-        throw new PublicError('Up to 10 browser tabs per agent');
+        throw new PublicError('Up to 25 browser tabs per profile');
       const tab = {
         id: uid('tab'),
         agentId,
@@ -248,6 +284,8 @@ export class BrowserService {
     });
     core.handlers.set('browser.navigate', async ({ id, url }) => {
       const tab = core.require<BrowserTab>('browserTabs', id);
+      // Spec file 01 row 22: no navigation while unsubmitted secret input is in the tab.
+      if (this.captureProtected.has(id)) throw new PublicError('Navigation paused during secure input');
       const target = validateBrowserUrl(url);
       const page = await this.page(id);
       await this.goto(page, target);
@@ -358,7 +396,7 @@ export class BrowserService {
           core.store.get<any>('browserRecordings', input.id);
         let recorded: any;
         if (recording?.recording) {
-          if (recording.steps.length >= 100) throw new PublicError('Recording limit reached');
+          assertRecordingHasRoom(recording);
           let selector: string | undefined;
           let recordedTarget = target;
           if (!recordedTarget && input.kind === 'type') recordedTarget = page.locator(':focus');
@@ -415,11 +453,14 @@ export class BrowserService {
         recheck();
         if (input.kind === 'click') {
           if (target) await target.click({ timeout: 3000 });
-          else if (input.x !== undefined && input.y !== undefined)
+          else if (input.x !== undefined && input.y !== undefined) {
+            if (!coordinateAllowed(input.x) || !coordinateAllowed(input.y)) throw new PublicError('Click coordinates are out of range');
             await page.mouse.click(input.x, input.y);
+          }
           else throw new PublicError('Click needs a ref or coordinates');
         }
         if (input.kind === 'type') {
+          if (!typedTextAllowed(input.text || '')) throw new PublicError('Typed text is too long');
           if (target) {
             const safe = await target.evaluate(
               (el: any) =>
@@ -474,7 +515,7 @@ export class BrowserService {
         if (recorded)
           core.store.put('browserRecordings', {
             ...recording,
-            steps: [...recording.steps, recorded],
+            steps: recordInteractiveStep(recording, recorded).steps,
           });
         return { ok: true };
       });
@@ -496,8 +537,15 @@ export class BrowserService {
     return mode?.mode === 'shared'
       ? 'shared'
       : mode?.mode === 'named'
-        ? 'profile:' + mode.name
+        ? 'profile:' + profileIdForName(mode.name)
         : agentId;
+  }
+  /** Storage keys for an agent's context: the partition key first, then the legacy name key for older saves. */
+  profileStorageKeys(agentId: string): string[] {
+    const mode = this.core.store.get<any>('browserSessionModes', agentId);
+    const key = this.contextKey(agentId);
+    if (mode?.mode !== 'named') return ['browser-profile-' + key];
+    return ['browser-profile-' + key, 'browser-profile-profile:' + mode.name];
   }
   async replayProcedure(
     procedure: BrowserProcedure,
@@ -590,20 +638,26 @@ export class BrowserService {
     if (focus && focus.tabId !== tab.id)
       throw new PublicError('Focus changed; choose the active tab');
   }
-  async unloadIdle(now = Date.now(), idle = 300000) {
-    for (const [id, page] of this.pages) {
+  async unloadIdle(now = Date.now(), idle = idleThresholdMs(this.underPressure())) {
+    const tabs = [...this.pages.keys()].flatMap((id) => {
       const tab = this.core.store.get<BrowserTab>('browserTabs', id);
-      if (
-        tab &&
-        !tab.takeover &&
-        !this.captureProtected.has(id) &&
-        now - (this.lastUsed.get(id) || now) >= idle
-      ) {
-        await page.close();
-        this.pages.delete(id);
-        this.lastUsed.delete(id);
-        this.core.trace('browser.idle-unloaded', id);
-      }
+      if (!tab) return [];
+      return [
+        {
+          id,
+          lastUsed: this.lastUsed.get(id) || now,
+          takeover: !!tab.takeover,
+          captureProtected: this.captureProtected.has(id),
+        },
+      ];
+    });
+    for (const id of reapCandidates(tabs, now, idle)) {
+      const page = this.pages.get(id);
+      if (!page) continue;
+      await page.close();
+      this.pages.delete(id);
+      this.lastUsed.delete(id);
+      this.core.trace('browser.idle-unloaded', id);
     }
   }
   async launch() {
@@ -647,6 +701,10 @@ export class BrowserService {
     return promise;
   }
   async context(agentId: string): Promise<BrowserContext> {
+    const owner = agentId;
+    const storedState = this.profileStorageKeys(owner)
+      .map((k) => this.secrets?.get(k))
+      .find((v) => !!v);
     agentId = this.contextKey(agentId);
     const existing = this.contexts.get(agentId);
     if (existing) return existing;
@@ -655,11 +713,9 @@ export class BrowserService {
     const promise = (async () => {
       const browser = await this.launch();
       const context = await browser.newContext({
-        ...(this.secrets?.get('browser-profile-' + agentId)
-          ? { storageState: JSON.parse(this.secrets.get('browser-profile-' + agentId)!) }
-          : {}),
+        ...(storedState ? { storageState: JSON.parse(storedState) } : {}),
         viewport: { width: 1200, height: 800 },
-        acceptDownloads: false,
+        acceptDownloads: true,
         serviceWorkers: 'block',
       });
       await context.routeWebSocket('**/*', (socket) => socket.close());
@@ -734,6 +790,11 @@ export class BrowserService {
     this.core.require('browserTabs', id);
     const page = await context.newPage();
     page.on('dialog', (dialog) => void dialog.dismiss());
+    attachDownloads(page, {
+      policy: this.downloads,
+      destination: join(this.core.store.dir, 'Agents', tab.agentId, 'downloads'),
+      trace: (event, detail) => this.core.trace(event, detail),
+    });
     this.managePopup(page, id, tab.agentId);
     this.pages.set(id, page);
     await this.goto(page, tab.url);

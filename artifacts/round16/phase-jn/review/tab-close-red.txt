@@ -1,0 +1,49 @@
+[WebServer] (node:210595) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/browser-teaching.spec.ts:288:1 › closing a tab waits for its in-flight screenshot (13.0s)
+
+
+  1) tests/e2e/browser-teaching.spec.ts:288:1 › closing a tab waits for its in-flight screenshot ───
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  locator('.side-panel').locator('.browser-tab-strip').getByRole('button', { name: /^Close / })
+    Expected: disabled
+    Received: enabled
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeDisabled" locator('.side-panel').locator('.browser-tab-strip').getByRole('button', { name: /^Close / }) with timeout 10000ms
+      - waiting for locator('.side-panel').locator('.browser-tab-strip').getByRole('button', { name: /^Close / })
+        20 × locator resolved to <button aria-label="Close A little room to explore">…</button>
+           - unexpected value "enabled"
+
+
+      325 |     const panel = page.locator('.side-panel');
+      326 |     const close = panel.locator('.browser-tab-strip').getByRole('button', { name: /^Close / });
+    > 327 |     await expect(close).toBeDisabled();
+          |                         ^
+      328 |     releaseCapture();
+      329 |     await expect(close).toBeEnabled();
+      330 |     await close.click();
+        at /home/user/Agentdesk/tests/e2e/browser-teaching.spec.ts:327:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/phase-jn/browser-close-red/browser-teaching-closing-a-a3f88-or-its-in-flight-screenshot/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/phase-jn/browser-close-red/browser-teaching-closing-a-a3f88-or-its-in-flight-screenshot/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/phase-jn/browser-close-red/browser-teaching-closing-a-a3f88-or-its-in-flight-screenshot/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/phase-jn/browser-close-red/browser-teaching-closing-a-a3f88-or-its-in-flight-screenshot/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/browser-teaching.spec.ts:288:1 › closing a tab waits for its in-flight screenshot ────

@@ -84,3 +84,24 @@ export function deliveryNotificationAllowed(
       : agent.notificationLevel;
   return level === 'all' || (level === 'needs-me' && status === 'error');
 }
+
+// 0.96.7 delta: Switch Server fixed chord. macOS uses Command+Control+1..9;
+// Windows and Linux use Control+Shift+1..9.
+export type FixedChordPlatform = 'macos' | 'windows' | 'linux';
+export function switchServerChord(platform: FixedChordPlatform, n: number) {
+  if (!Number.isInteger(n) || n < 1 || n > 9) return null;
+  return platform === 'macos' ? `Command+Control+${n}` : `Control+Shift+${n}`;
+}
+export function switchServerIndex(
+  platform: FixedChordPlatform,
+  e: { key: string; code?: string; ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; altKey: boolean },
+) {
+  if (e.altKey) return null;
+  const digit = /^[1-9]$/.test(e.key) ? e.key : (e.code?.match(/^Digit([1-9])$/)?.[1] ?? null);
+  if (!digit) return null;
+  const ok =
+    platform === 'macos'
+      ? e.metaKey && e.ctrlKey && !e.shiftKey
+      : e.ctrlKey && e.shiftKey && !e.metaKey;
+  return ok ? Number(digit) : null;
+}

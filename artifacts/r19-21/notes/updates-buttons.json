@@ -1,0 +1,68 @@
+[
+  {
+    "scale": 1,
+    "buttons": [
+      {
+        "name": "check",
+        "found": true,
+        "edge": true,
+        "border": "solid",
+        "background": "rgb(30, 36, 35)"
+      },
+      {
+        "name": "stage",
+        "found": true,
+        "edge": true,
+        "border": "solid",
+        "background": "rgb(30, 36, 35)"
+      },
+      {
+        "name": "install",
+        "found": true,
+        "edge": true,
+        "border": "solid",
+        "background": "rgb(30, 36, 35)"
+      },
+      {
+        "name": "rollback",
+        "found": true,
+        "edge": true,
+        "border": "solid",
+        "background": "rgb(30, 36, 35)"
+      }
+    ]
+  },
+  {
+    "scale": 1.25,
+    "buttons": [
+      {
+        "name": "check",
+        "found": true,
+        "edge": true,
+        "border": "solid",
+        "background": "rgb(30, 36, 35)"
+      },
+      {
+        "name": "stage",
+        "found": true,
+        "edge": true,
+        "border": "solid",
+        "background": "rgb(30, 36, 35)"
+      },
+      {
+        "name": "install",
+        "found": true,
+        "edge": true,
+        "border": "solid",
+        "background": "rgb(30, 36, 35)"
+      },
+      {
+        "name": "rollback",
+        "found": true,
+        "edge": true,
+        "border": "solid",
+        "background": "rgb(30, 36, 35)"
+      }
+    ]
+  }
+]

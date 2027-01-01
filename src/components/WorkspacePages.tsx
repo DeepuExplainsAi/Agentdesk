@@ -13,6 +13,7 @@ import Marketplace from './Marketplace';
 import { Usage, Credits } from './Usage';
 import Dashboard from './Dashboard';
 import Team from './Team';
+import Network from './Network';
 export default function WorkspacePages(props: {
   page: Page;
   onThread: (agentId: string, threadId: string) => void;
@@ -39,6 +40,9 @@ export default function WorkspacePages(props: {
     >
       <Match when={props.page === 'Team'}>
         <Team />
+      </Match>
+      <Match when={props.page === 'Network'}>
+        <Network />
       </Match>
       <Match when={props.page === 'Email' || props.page === 'CRM'}>
         <Switch>

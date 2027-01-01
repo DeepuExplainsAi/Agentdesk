@@ -8,6 +8,7 @@ import {
   Show,
 } from 'solid-js';
 import { command } from '../api';
+import { pollingEnabled } from '../net-log';
 import { t } from '../i18n';
 import type { SideQuestion } from '../../shared/side-question';
 import { Field } from './UI';
@@ -56,7 +57,7 @@ export default function ChatInsight(props: {
         row.kind === (props.overview ? 'overview' : 'question'),
     );
   const timer = setInterval(() => {
-    if (visible().some((row) => row.status === 'running')) void refetch();
+    if (pollingEnabled() && visible().some((row) => row.status === 'running')) void refetch();
   }, 2000);
   onCleanup(() => {
     disposed = true;

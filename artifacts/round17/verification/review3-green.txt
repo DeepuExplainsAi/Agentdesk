@@ -1,0 +1,28 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+ ✓ tests/runner-abort.test.ts (1 test) 5ms
+(node:492068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round6-depth.test.ts (16 tests) 3992ms
+   ✓ runs the real JSONL child through send/stream/queue/steer/stop/crash/restart/resume with persisted plan and tool events 435ms
+   ✓ side questions and helpers do not insert chat history; proposals require explicit approval and portable import contains no provider secrets 1005ms
+   ✓ enforces communication rules, tombstones deletion, and shared-task state transitions 310ms
+   ✓ creates revocable token calendar/webhook access, routine quiet-change metadata and failed-run retry 350ms
+   ✓ persists queued work across a real store reopen and marks interrupted active turns recoverable 316ms
+   ✓ bounds a detached descendant holding runner pipes after the direct child exits 1048ms
+(node:492218) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/runner-closure.test.ts (2 tests) 400ms
+   ✓ drains actual Depth and workflow synthetic calls and releases counts on success, abort and failure 302ms
+(node:492254) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/import-preview.test.ts (7 tests) 268ms
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  13:49:09
+   Duration  6.33s (tests 81%, import 15%, transform 4%)
+
+    Isolate  4 workers spawned · ~132ms startup each (spawn + environment, per file)
+             at least ~395ms faster with isolate: false — reuses workers across files instead of one per file

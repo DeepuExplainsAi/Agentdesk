@@ -153,6 +153,9 @@ export function Connections(
         <button disabled={category() === 'All'} onClick={() => selectCategory('All')}>
           {tr('r16MarketAllCategories')}
         </button>
+        <Show when={category() === 'All'}>
+          <span class="soon-reason">{tr('soonAllShown')}</span>
+        </Show>
         <Show when={loading()}>
           <p role="status">{tr('r16MarketLoading')}</p>
         </Show>
@@ -196,7 +199,7 @@ export function Connections(
                     </span>
                     <h4>{label(entry.name)}</h4>
                     <p>{label(entry.description)}</p>
-                    <small>
+                    <small classList={{ 'soon-reason': entry.state === 'unavailable' }}>
                       {entry.state === 'unavailable'
                         ? tr('r13ExternalDisabled')
                         : label(entry.state)}

@@ -45,11 +45,13 @@ it('installs signed fixture releases and reinstalls a previously confirmed relea
     await updater.stage();
     expect(updater.status().staged).toBe(2);
     expect(updater.status().installed).toBeUndefined();
+    // No question waits in this fixture; the restart guard has its own tests.
+    const noQuestions = async () => 0;
     const launchFixture = async (command: string, argv: string[]) => {
       const artifact = command === '/usr/bin/open' ? argv.at(-1)! : command;
       execFileSync(process.execPath, [artifact], { shell: false });
     };
-    await updater.launch(false, launchFixture);
+    await updater.launch(false, launchFixture, noQuestions);
     expect(readFileSync(installed, 'utf8')).toBe('2');
     expect(updater.status().installed).toBeUndefined();
     expect(updater.confirm(1)).toBe(false);
@@ -57,10 +59,10 @@ it('installs signed fixture releases and reinstalls a previously confirmed relea
     updater = new UpdateManager(dir, { ...config, current: 2 }, request as typeof fetch);
     advertised = 3;
     await updater.stage();
-    await updater.launch(false, launchFixture);
+    await updater.launch(false, launchFixture, noQuestions);
     expect(readFileSync(installed, 'utf8')).toBe('3');
     expect(updater.confirm(3)).toBe(true);
-    await updater.launch(true, launchFixture);
+    await updater.launch(true, launchFixture, noQuestions);
     expect(readFileSync(installed, 'utf8')).toBe('2');
     expect(updater.confirm(2)).toBe(true);
     expect(updater.status().previous).toBe(3);

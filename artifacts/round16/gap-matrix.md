@@ -347,3 +347,30 @@ versioned bundles at three widths. Fourteen registered states, 42 layouts with
 zero findings; complete control totals and review are in
 `artifacts/round16/marketplace/`. Hosted verification is separate. J–N and later
 packs remain unfinished. Earlier screenshots and failed receipts are preserved.
+
+## J–N local implementation checkpoint
+
+The earlier J–N planning rows are now dispositioned in
+[`phase-jn/review/README.md`](phase-jn/review/README.md), with explicit PASS (local)
+and anchored STUB rows. This does not supersede the scope of older checkpoints.
+The current phase extends existing provider/settings/vault/backup/browser stores;
+it does not add native runtime installers, OAuth protocols, billing, pairing,
+network transfer, native overlays or a signed update feed.
+
+Current local receipts: 339 units / 65 files, 37 offline contracts, web and desktop
+builds, 36 rendered browser journeys without retries. The complete earlier
+239-state control audit exposed two failures; both are preserved and dispositioned
+rather than relabelled PASS. The broad post-review layout/control reruns and
+exact-final-head hosted acceptance remain pending. PR #4 remains draft.
+
+See the current [feature matrix](../../docs/FEATURE-MATRIX.md),
+[review dispositions](phase-jn/review/DISPOSITIONS.md) and
+[delegated host inspection](phase-jn/review/OCR.md). Private behavior-reference
+frames/assets are not part of these receipts.
+
+## OCR review status at head 144d06d (PR #4 update)
+
+| Item | Status | Reason |
+| --- | --- | --- |
+| Delegated OCR review of the 80-file reviewable set | **Unavailable for this head (not cleared)** | The reviewing tool named in `artifacts/review-hardening/ocr-manifest.json` (`open-code-review` v1.14.9) is not installed in this sandbox and is not published on the npm or PyPI registries reachable from it. Its reviewable set cannot be regenerated here, and the earlier sets were for earlier heads. Host review is required to clear this. |
+| Direct read of the code changed in this update | Done, no High or Critical found | `src/browserSendState.ts`, `src/browserFailedMessages.ts`, the 401 path in `src/api.ts`, the browser pane in `src/components/SidePanel.tsx`, `assertTurnSupported()` in `server/runner.ts`, and the `r17FailedClearRetrying` entries in the 12 locale catalogues. This does not clear the rest of the changed files. |

@@ -1,9 +1,18 @@
 import { advanceDelegations } from './delegation';
+import { runProviderWithBusyRetry } from './session-busy';
+import { orderForDrain } from './turn-scheduler';
+import { globalTurnSlots, mayStartTurn } from './global-slots';
+import { claimCoalesced, releaseCoalesced } from './turn-claim';
+import { isEditLocked } from './edit-lock';
+import { launchClaimStuck, TURN_START_GRACE_MS } from './drain-grace';
+import { createTurnGate } from './turn-gate';
+import { STALLED_RECHECK_MS } from './transient-recovery';
+import { channelCeiling, laneMayDrain, preflightHolds, usageLimitHold } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
 import { memoryContext, consumeSteering } from './model-context';
-import { PublicError, publicMessage } from './public-error';
+import { ProviderError, PublicError, publicMessage } from './public-error';
 import { childEnvironment } from './child-environment';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -11,15 +20,44 @@ import { fileURLToPath } from 'node:url';
 import type { Core } from './core';
 import { uid } from './core';
 import type { Agent, Delivery, Message } from '../shared/types';
+// Reasoning text kept per turn, across all of its rounds (Batch 25 D4).
+const THINKING_CAP = 65536;
+
 export class Runtime {
-  active = new Map<string, { abort: AbortController; agentId: string; deliveryId: string }>();
-  readonly maxActive = Math.max(
-    1,
-    Math.min(64, Number(process.env.AGENTDESK_MAX_ACTIVE_DELIVERIES) || 4),
-  );
+  active = new Map<
+    string,
+    { abort: AbortController; agentId: string; deliveryId: string; launchedAt: number; started: boolean }
+  >();
+  /** Spec file 00, row 249: one writer per folder. The folder is the runner definition's cwd (decision in task_plan.md). */
+  readonly folderGate = createTurnGate({ maxTurns: Number.MAX_SAFE_INTEGER });
+  /** Host-wide turn slots across all agents (AUD-01-079); null is unbounded. */
+  readonly globalSlots = globalTurnSlots();
   closed = false;
   scheduled = false;
+  /** Timed re-checks for usage-limit holds, keyed by reset time (AUD-03-112). */
+  private holdTimers = new Map<number, ReturnType<typeof setTimeout>>();
+  private lockTimers = new Map<number, ReturnType<typeof setTimeout>>();
   steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
+  /** AUD-03-112: a channel turn of this agent waits while its channel lane is at the ceiling set by active task turns. */
+  private channelLaneSaturated(d: { agentId: string; lane?: string }): boolean {
+    if (d.lane !== 'channel') return false;
+    const laneOf = (deliveryId: string) => {
+      try {
+        return this.core.getDelivery(deliveryId).lane;
+      } catch {
+        return undefined;
+      }
+    };
+    const runs = [...this.active.values()].filter((run) => run.agentId === d.agentId);
+    const activeTask = runs.filter((run) => laneOf(run.deliveryId) === 'task').length;
+    const activeChannel = runs.filter((run) => laneOf(run.deliveryId) === 'channel').length;
+    const limit = this.core.store.get<any>('settings', 'preferences')?.parallelThreadsPerAgent || 16;
+    return activeChannel >= channelCeiling(limit, activeTask);
+  }
+  /** Whether a provider has a credential (AUD-03-112 sign-in hold). The host replaces this with the vault check. */
+  providerSignedIn: (providerId: string) => boolean = () => true;
+  /** Whether a provider's launch breaker has tripped (AUD-03-112 provider-start hold). The runner registration sets it. */
+  providerLaunchTripped: (providerId: string) => boolean = () => false;
   constructor(readonly core: Core) {
     core.onSteer = async (delivery) => {
       if (previewPending(delivery)) return false;
@@ -52,6 +90,14 @@ export class Runtime {
         core.delivery({
           ...d,
           status: 'stopped',
+          // The offline demo replays the same answer. A live turn continues from its partial answer, and only
+          // when it ran no tools: a resume must not repeat tool side effects.
+          // A stateless CLI runner starts a fresh process on resume, so its full answer would be added on top of
+          // the saved part (review finding, Batch 25). Live HTTP text-only turns stay resumable.
+          resumable:
+            d.provider === 'demo' ||
+            (core.store.get<any>('providers', d.provider ?? '')?.kind !== 'cli' &&
+              !d.workSteps?.length),
           quietPending: false,
           error: 'Interrupted by server restart',
           workSteps: d.workSteps?.map((s) =>
@@ -61,12 +107,21 @@ export class Runtime {
           ),
         });
     for (const m of core.snapshot().messages)
-      if (m.status === 'streaming') core.message({ ...m, status: 'stopped' });
+      if (m.status === 'streaming') core.message({ ...m, status: 'stopped', interrupted: true });
     for (const a of core.snapshot().agents)
       if (a.status === 'working') core.store.put('agents', { ...a, status: 'idle' });
     this.schedule();
   }
   heldProviders = new Set<string>();
+  private stallTimer?: ReturnType<typeof setTimeout>;
+  private armStallRecheck() {
+    if (this.stallTimer || this.closed) return;
+    this.stallTimer = setTimeout(() => {
+      this.stallTimer = undefined;
+      this.schedule();
+    }, STALLED_RECHECK_MS);
+    this.stallTimer.unref?.();
+  }
   schedule() {
     if (this.scheduled || this.closed) return;
     this.scheduled = true;
@@ -78,20 +133,88 @@ export class Runtime {
   async drain() {
     if (this.closed) return;
     advanceDelegations(this.core);
-    for (const d of this.core.snapshot().deliveries) {
-      if (this.active.size >= this.maxActive) break;
-      if (this.heldProviders.has(this.core.store.get<Agent>('agents', d.agentId)?.provider || ''))
-        continue;
-      if (d.status !== 'queued' || previewPending(d) || this.active.has(d.conversationId)) continue;
+    // Spec file 01 section 7.2: human turns first, then the oldest (turn-scheduler orderForDrain).
+    const now = Date.now();
+    const deliveries = this.core.snapshot().deliveries;
+    // AUD-01-076: an edited queued item is re-checked when its edit lock expires. One timer per expiry time.
+    for (const d of deliveries) {
+      if (d.status !== 'queued' || !isEditLocked(d, now) || this.lockTimers.has(d.editLockedUntil!)) continue;
+      const until = d.editLockedUntil!;
+      const timer = setTimeout(() => this.schedule(), until - now);
+      timer.unref?.();
+      this.lockTimers.set(until, timer);
+      setTimeout(() => this.lockTimers.delete(until), until - now + 1).unref?.();
+    }
+    for (const d of orderForDrain(deliveries, now)) {
+      const preferences = this.core.store.get<any>('settings', 'preferences');
+      if (!mayStartTurn(this.globalSlots, this.active.size)) break;
+      if (preferences?.threadsAtSameTime && this.active.size >= preferences.threadsAtSameTime) break;
+      if (d.status !== 'queued') continue;
+      // A co-queued member claimed by another head waits for that head's run (AUD-01-078).
+      const fresh = this.core.getDelivery(d.id) as any;
+      if (fresh.claimedBy && fresh.claimedBy !== d.id) continue;
+      // Spec file 01 section 7.2: the ordered pre-flight holds decide whether this lane may start.
+      const holder = this.core.store.get<Agent>('agents', d.agentId);
+      const provider = this.core.store.get<any>('providers', holder?.provider || '');
+      const usage = usageLimitHold(provider?.limits, Date.now());
+      // Timed hold (AUD-03-112): re-check the lanes when the provider's quota resets. One timer per reset time.
+      if (usage.resetAt !== undefined && !this.holdTimers.has(usage.resetAt)) {
+        const timer = setTimeout(() => this.schedule(), usage.resetAt - Date.now());
+        timer.unref?.();
+        this.holdTimers.set(usage.resetAt, timer);
+        setTimeout(() => this.holdTimers.delete(usage.resetAt!), usage.resetAt - Date.now() + 1).unref?.();
+      }
+      const holds = preflightHolds({
+        conversationActive: this.active.has(d.conversationId),
+        providerHeld:
+          this.heldProviders.has(holder?.provider || '') || this.providerLaunchTripped(holder?.provider || ''),
+        previewPending: previewPending(d),
+        compacting: d.contextState === 'compacting',
+        usageLimited: usage.held,
+        taskLimitReached:
+          [...this.active.values()].filter((run) => run.agentId === d.agentId).length >=
+          (preferences?.parallelThreadsPerAgent || 16),
+        channelPaused: this.core.store.get<any>('channelTasks', d.conversationId)?.status === 'stopped',
+        channelSaturated: this.channelLaneSaturated(d),
+        // AUD-03-112: the conversation's turn was stopped and has not ended yet.
+        stoppedTurn: this.active.get(d.conversationId)?.abort.signal.aborted === true,
+        // AUD-03-112: this agent's own turn awaiting its start confirmation, within the 5-minute start grace.
+        providerAwaitingStart: [...this.active.values()].some(
+          (run) => !run.started && !launchClaimStuck(run, Date.now()) && run.agentId === d.agentId,
+        ),
+        signedOut: !!this.core.store.get<any>('agents', d.agentId)?.provider &&
+          !this.providerSignedIn(this.core.store.get<any>('agents', d.agentId).provider),
+      });
+      // AUD-01-082: a stopped turn that still holds this lane is rechecked every 5 seconds.
+      if (holds.has('stopped-turn')) this.armStallRecheck();
+      if (!laneMayDrain(holds)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);
       if (!agent) {
         this.core.delivery({ ...d, status: 'error', error: 'Agent was deleted' });
         continue;
       }
+      // AUD-00-249-D: a turn flagged browserControl takes the exclusive browser lock; others never wait on it.
+      const ticket = this.folderGate.tryEnter({
+        agentId: agent.id,
+        folder: this.core.store.get<{ cwd?: string }>('runners', agent.provider)?.cwd,
+        browser: d.browserControl === true,
+      });
+      if (!ticket) continue;
       const abort = new AbortController();
-      this.active.set(d.conversationId, { abort, agentId: d.agentId, deliveryId: d.id });
+      const claimed = claimCoalesced(this.core, d);
+      const entry = { abort, agentId: d.agentId, deliveryId: d.id, launchedAt: Date.now(), started: false };
+      this.active.set(d.conversationId, entry);
+      // AUD-04-047: a claim that has not started inside the grace window is aborted so the lane is released.
+      const grace = setTimeout(() => {
+        if (this.active.get(d.conversationId) === entry && launchClaimStuck(entry, Date.now())) abort.abort();
+      }, TURN_START_GRACE_MS);
+      grace.unref?.();
       void this.run(d, agent, abort.signal).finally(() => {
+        ticket.release();
+        releaseCoalesced(this.core, claimed);
         this.active.delete(d.conversationId);
+        // AUD-01-001 shutdown: after close() the database may already be closed; a finishing turn must not touch it.
+        if (this.closed) return;
         const a = this.core.store.get<Agent>('agents', d.agentId);
         if (a && !Array.from(this.active.values()).some((r) => r.agentId === a.id))
           this.core.store.put('agents', {
@@ -139,17 +262,23 @@ export class Runtime {
     a = this.resolveAgent?.(a) || a;
     const c = this.core;
     d.steering = consumeSteering(c, a.id, d.conversationId);
+    // A retried turn writes over its failed answer: the reply keeps the same message id and position.
+    const failedReply = c
+      .snapshot()
+      .messages.find((m) => m.deliveryId === d.id && m.role === 'assistant');
+    // A resumed turn keeps the partial answer already shown and appends to it.
+    const resumedText = d.resumed && failedReply ? failedReply.text : '';
     const message: Message = {
-      id: uid('message'),
+      id: failedReply?.id ?? uid('message'),
       conversationId: d.conversationId,
       agentId: a.id,
       role: 'assistant',
       deliveryId: d.id,
       provider: a.provider,
       model: a.model,
-      text: '',
+      text: resumedText,
       status: 'streaming',
-      createdAt: Date.now() + 1,
+      createdAt: failedReply?.createdAt ?? Date.now() + 1,
       pinned: false,
     };
     c.store.transaction(() => {
@@ -163,20 +292,36 @@ export class Runtime {
     });
     c.changed();
     let pending = '',
+      pendingThinking = '',
       lastFlush = 0;
     const flush = () => {
-      if (!pending) return;
+      if (!pending && !pendingThinking) return;
       message.text += pending;
+      if (pendingThinking) message.reasoning = (message.reasoning || '') + pendingThinking;
       pending = '';
+      pendingThinking = '';
       if (c.store.get('agents', a.id)) {
         c.message(message);
         c.changed();
       }
       lastFlush = Date.now();
     };
-    const delta = (text: string) => {
-      pending += text;
-      if (pending.length >= 8192 || Date.now() - lastFlush >= 45) flush();
+    // Reasoning is capped across every round of this turn, so a long chain of tool rounds cannot grow it past the cap.
+    let thinkingTotal = 0;
+    // AUD-01-082: output already streamed, so a busy-session retry would repeat text and is not attempted.
+    let streamedOutput = false;
+    const delta = (text: string, channel?: 'thinking') => {
+      streamedOutput = true;
+      const launch = this.active.get(d.conversationId);
+      if (launch?.deliveryId === d.id) launch.started = true;
+      if (channel === 'thinking') {
+        const room = THINKING_CAP - thinkingTotal;
+        if (room <= 0) return;
+        text = text.slice(0, room);
+        thinkingTotal += text.length;
+        pendingThinking += text;
+      } else pending += text;
+      if (pending.length + pendingThinking.length >= 8192 || Date.now() - lastFlush >= 45) flush();
     };
     try {
       if (a.provider === 'demo')
@@ -187,6 +332,9 @@ export class Runtime {
           signal,
           {
             peerReplies: d.packet,
+            resumeSkip: resumedText.length,
+            // A turn that already has an answer on this delivery is a retry of it.
+            retry: !!failedReply,
             memories: [
               c.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
               a.instructions,
@@ -198,7 +346,12 @@ export class Runtime {
               .map((s) => ({ name: s.name, content: s.content })),
           },
         );
-      else if (this.external) await this.external(a, d, delta, signal);
+      else if (this.external)
+        await runProviderWithBusyRetry(() => this.external!(a, d, delta, signal), {
+          sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+          streamed: () => streamedOutput,
+          aborted: () => signal.aborted,
+        });
       else throw new PublicError('Provider is not available');
       flush();
       if (c.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)) {
@@ -242,21 +395,33 @@ export class Runtime {
         return;
       }
       const stopped = signal.aborted;
-      message.status = stopped ? 'stopped' : 'error';
-      if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
-      if (c.store.get('agents', a.id)) {
+      // A stream break keeps the partial answer as a stopped turn that can be resumed.
+      const streamBreak = !stopped && !!(e as any)?.streamBreak;
+      message.status = stopped || streamBreak ? 'stopped' : 'error';
+      if (!stopped && !streamBreak)
+        message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
+      if (!stopped && !streamBreak && e instanceof ProviderError) {
+        message.errorReason = e.reason;
+        message.errorProvider = e.provider;
+        message.errorLimit = e.limit;
+      }
+      // AUD-01-001 shutdown: once the database is closed, a live turn's stopped state is left to startup recovery (L81-L106).
+      if (c.store.db.isOpen && c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);
           c.delivery({
             ...c.getDelivery(d.id),
-            status: stopped ? 'stopped' : 'error',
-            error: stopped ? undefined : message.text,
+            status: stopped || streamBreak ? 'stopped' : 'error',
+            error: stopped || streamBreak ? undefined : message.text,
+            resumable: streamBreak,
           });
-          if (!stopped)
+          if (!stopped && !streamBreak)
             c.store.put('agents', { ...c.require<Agent>('agents', a.id), status: 'error' });
         });
       }
     }
+    // AUD-01-001 shutdown: once the database is closed, no completion work reads or writes it.
+    if (!c.store.db.isOpen) return;
     if (
       d.sender &&
       !d.parentDeliveryId &&
@@ -290,7 +455,7 @@ export class Runtime {
   external?: (
     a: Agent,
     d: Delivery,
-    delta: (text: string) => void,
+    delta: (text: string, channel?: 'thinking') => void,
     signal: AbortSignal,
   ) => Promise<void>;
   async settle(timeout = 3000) {
@@ -299,6 +464,7 @@ export class Runtime {
   }
   close() {
     this.closed = true;
+    if (this.stallTimer) clearTimeout(this.stallTimer);
     for (const run of this.active.values()) run.abort.abort();
   }
 }
@@ -309,6 +475,8 @@ export function demoStream(
   signal: AbortSignal,
   context?: {
     peerReplies?: string;
+    resumeSkip?: number;
+    retry?: boolean;
     memories: string[];
     skills: { name: string; content: string }[];
   },
@@ -352,7 +520,9 @@ export function demoStream(
       finish(
         completed && code === 0
           ? undefined
-          : new PublicError('Provider process ended before completing'),
+          : Object.assign(new PublicError('Provider process ended before completing'), {
+              streamBreak: true,
+            }),
       ),
     );
     lines.on('line', (line) => {

@@ -12,6 +12,7 @@ import {
   onCleanup,
 } from 'solid-js';
 import { act, command, snapshot, identity, notify } from '../api';
+import { pollingEnabled } from '../net-log';
 import { Modal, Field } from './UI';
 export const downloadJson = (name: string, data: unknown) =>
   downloadText(name, JSON.stringify(data, null, 2), 'application/json');
@@ -28,6 +29,7 @@ function owner() {
 }
 export function RunnerManager() {
   const [statusError, setStatusError] = createSignal(false);
+  const [refreshCount, setRefreshCount] = createSignal(0);
   let lastStatus: any;
   const [rows, { refetch }] = createResource(async () => {
     try {
@@ -39,23 +41,30 @@ export function RunnerManager() {
     return lastStatus;
   });
   onMount(() => {
-    const timer = setInterval(() => void refetch(), 2000);
+    const timer = setInterval(() => {
+      if (pollingEnabled()) void refetch();
+    }, 2000);
     onCleanup(() => clearInterval(timer));
   });
   const [name, setName] = createSignal(''),
     [path, setPath] = createSignal(''),
+    [cwd, setCwd] = createSignal(''),
     [args, setArgs] = createSignal('[]'),
     [models, setModels] = createSignal(''),
     [env, setEnv] = createSignal('{}'),
     [versionArgs, setVersionArgs] = createSignal('["--version"]'),
     [modelsArgs, setModelsArgs] = createSignal('["--models"]'),
     [signInArgs, setSignInArgs] = createSignal(''),
+    [persistent, setPersistent] = createSignal(false),
     [provider, setProvider] = createSignal(''),
     [keys, setKeys] = createSignal(''),
+    [keysOpen, setKeysOpen] = createSignal(false),
     [agent, setAgent] = createSignal(''),
     [backups, setBackups] = createSignal('[]'),
     [windowTokens, setWindowTokens] = createSignal(16000),
-    [found, setFound] = createSignal<any[]>([]);
+    [found, setFound] = createSignal<any[]>([]),
+    [tools, setTools] = createSignal<any[]>([]),
+    [reviewOpen, setReviewOpen] = createSignal(false);
   const run = async (c: string, v: unknown = {}) => {
     const result = await act(c, v);
     await refetch();
@@ -69,7 +78,18 @@ export function RunnerManager() {
       </Show>
       <h2>{tr('mfff342ae5834')}</h2>
       <p>{tr('m86dd27d89747')}</p>
-      <button onClick={() => void refetch()}>{tr('mf4123fbad150')}</button>
+      <button
+        disabled={rows.loading}
+        onClick={async () => {
+          await refetch();
+          if (!statusError()) setRefreshCount((count) => count + 1);
+        }}
+      >
+        {tr('mf4123fbad150')}
+      </button>
+      <Show when={refreshCount()}>
+        <p role="status">{tr('r16CommandRefreshed', { count: refreshCount() })}</p>
+      </Show>
       <Show when={owner()} fallback={<p>{tr('m9ca047ba9278')}</p>}>
         <form
           class="form-stack"
@@ -79,6 +99,7 @@ export function RunnerManager() {
               const r = await run('runner.save', {
                 name: name(),
                 command: path(),
+                ...(cwd() ? { cwd: cwd() } : {}),
                 args: JSON.parse(args()),
                 models: models()
                   .split(',')
@@ -88,11 +109,14 @@ export function RunnerManager() {
                 versionArgs: JSON.parse(versionArgs()),
                 modelsArgs: JSON.parse(modelsArgs()),
                 ...(signInArgs() ? { signInArgs: JSON.parse(signInArgs()) } : {}),
+                persistent: persistent(),
               });
               if (r) {
                 setName('');
                 setPath('');
+                setCwd('');
                 setEnv('{}');
+                setPersistent(false);
                 notify(tr('ma0eebb320277'));
               }
             } catch {
@@ -106,6 +130,10 @@ export function RunnerManager() {
           <Field label={tr('mb3c4fef13d5e')}>
             <input required value={path()} onInput={(e) => setPath(e.currentTarget.value)} />
           </Field>
+          <Field label={tr('acpWorkingDirectory')}>
+            <input value={cwd()} onInput={(e) => setCwd(e.currentTarget.value)} />
+          </Field>
+          <p class="hint">{tr('acpTrustWarning')}</p>
           <Field label={tr('m72840f4afa89')}>
             <input required value={args()} onInput={(e) => setArgs(e.currentTarget.value)} />
           </Field>
@@ -132,6 +160,14 @@ export function RunnerManager() {
           <Field label={tr('m049eaafa4ea9')}>
             <input type="password" value={env()} onInput={(e) => setEnv(e.currentTarget.value)} />
           </Field>
+          <label class="check-row">
+            <input
+              type="checkbox"
+              checked={persistent()}
+              onChange={(e) => setPersistent(e.currentTarget.checked)}
+            />
+            {tr('r19Persistent')}
+          </label>
           <button type="submit">{tr('m48a569911d98')}</button>
         </form>
         <For each={snapshot()?.providers.filter((p) => p.kind === 'cli')}>
@@ -160,6 +196,45 @@ export function RunnerManager() {
                 >
                   {tr('mf5e5226a59e9')}
                   {p.name}
+                </button>
+              </Show>
+              <Show when={p.persistent}>
+                <span role="status">
+                  {(() => {
+                    const h = rows()?.processHealth?.find((x: any) => x.key === p.id);
+                    if (!h) return tr('r19ProcessIdle');
+                    if (h.state === 'ready') return tr('r19ProcessReady');
+                    if (h.state === 'restarting')
+                      return (
+                        tr('r19ProcessRestarting') +
+                        ' ' +
+                        Math.ceil(Math.max(0, (h.retryAt ?? 0) - Date.now()) / 1000) +
+                        's'
+                      );
+                    if (h.state === 'failed') return tr('r19ProcessFailed');
+                    return tr('r19ProcessIdle');
+                  })()}
+                </span>
+              </Show>
+              <Show when={rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.leaseHeld}>
+                <span role="status">{tr('r19LeaseHeld')}</span>
+                <button
+                  onClick={() => {
+                    if (window.confirm(tr('r19ReleaseLeaseConfirm')))
+                      void run('runner.releaseLease', { id: p.id });
+                  }}
+                >
+                  {tr('r19ReleaseLease')}
+                </button>
+              </Show>
+              <Show when={rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.installed}>
+                <button
+                  onClick={() => {
+                    if (window.confirm(tr('r19RemoveConfirm')))
+                      void run('runner.uninstall', { id: p.id });
+                  }}
+                >
+                  {tr('r19Remove')}
                 </button>
               </Show>
               <button
@@ -192,60 +267,113 @@ export function RunnerManager() {
             const r = await run('provider.discover');
             if (r) {
               setFound(r.found);
-              notify(r.found.length ? tr('mc1d99ff9459c') : tr('me5d246e24821'));
+              setTools(r.tools);
+              if (r.found.length || r.tools.length) setReviewOpen(true);
+              notify(r.found.length + r.tools.length ? tr('mc1d99ff9459c') : tr('me5d246e24821'));
             }
           }}
         >
           {tr('m3c74271b214c')}
         </button>
-        <For each={found()}>
-          {(p) => (
-            <div class="setting-row">
-              <span>
-                {p.name}: {p.models.join(', ')}
-              </span>
-              <button onClick={() => void run('provider.save', { ...p, enabled: true })}>
-                {tr('m3b887c9884f2')}
-                {p.name}
-              </button>
-            </div>
-          )}
-        </For>
-        <form
-          class="form-stack"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const r = await run('provider.accounts', {
-              id: provider(),
-              keys: keys().split('\n').filter(Boolean),
-            });
-            if (r) {
-              setKeys('');
-              notify(tr('m740d273ffd2f'));
-            }
-          }}
-        >
-          <Field label={tr('maf4aa77c2988')}>
-            <select
-              required
-              value={provider()}
-              onChange={(e) => setProvider(e.currentTarget.value)}
+        <Show when={reviewOpen()}>
+          <Modal
+            title={tr('detectReviewTitle')}
+            description={tr('detectReviewHint')}
+            onClose={() => setReviewOpen(false)}
+          >
+            <Show
+              when={found().length + tools().length}
+              fallback={<p class="muted">{tr('detectReviewDone')}</p>}
             >
-              <option value="">{tr('m645a5520565e')}</option>
-              <For
-                each={snapshot()?.providers.filter(
-                  (p) => p.kind === 'openai' && !p.environmentManaged,
+              <For each={tools()}>
+                {(t) => (
+                  <div class="setting-row">
+                    <span>{t.name}</span>
+                    <button
+                      onClick={async () => {
+                        // adapter.test runs the CLI once and registers it as a provider only when it answers.
+                        const r = await run('adapter.test', { id: t.id });
+                        if (r) setTools(tools().filter((x) => x.id !== t.id));
+                      }}
+                    >
+                      {tr('m3b887c9884f2')}
+                      {t.name}
+                    </button>
+                  </div>
                 )}
-              >
-                {(p) => <option value={p.id}>{p.name}</option>}
               </For>
-            </select>
-          </Field>
-          <Field label={tr('m05ba996903ec')}>
-            <textarea value={keys()} onInput={(e) => setKeys(e.currentTarget.value)} />
-          </Field>
-          <button>{tr('maf9ec3c645e3')}</button>
-        </form>
+              <For each={found()}>
+                {(p) => (
+                  <div class="setting-row">
+                    <span>
+                      {p.name}: {p.models.join(', ')}
+                    </span>
+                    <button
+                      onClick={async () => {
+                        await run('provider.save', { ...p, enabled: true });
+                        setFound(found().filter((f) => f.name !== p.name));
+                      }}
+                    >
+                      {tr('m3b887c9884f2')}
+                      {p.name}
+                    </button>
+                  </div>
+                )}
+              </For>
+            </Show>
+            <footer class="modal-footer">
+              <button type="button" onClick={() => setReviewOpen(false)}>
+                {tr('detectReviewClose')}
+              </button>
+            </footer>
+          </Modal>
+        </Show>
+        <button type="button" onClick={() => setKeysOpen(true)}>{tr('keyEntryOpen')}</button>
+        <Show when={keysOpen()}>
+          <Modal title={tr('keyEntryTitle')} description={tr('keyEntryHint')} onClose={() => setKeysOpen(false)}>
+            <form
+              class="form-stack"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const r = await run('provider.accounts', {
+                  id: provider(),
+                  keys: keys().split('\n').filter(Boolean),
+                });
+                if (r) {
+                  setKeys('');
+                  setKeysOpen(false);
+                  notify(tr('m740d273ffd2f'));
+                }
+              }}
+            >
+              <Field label={tr('maf4aa77c2988')}>
+                <select
+                  required
+                  value={provider()}
+                  onChange={(e) => setProvider(e.currentTarget.value)}
+                >
+                  <option value="">{tr('m645a5520565e')}</option>
+                  <For
+                    each={snapshot()?.providers.filter(
+                      (p) => p.kind === 'openai' && !p.environmentManaged,
+                    )}
+                  >
+                    {(p) => <option value={p.id}>{p.name}</option>}
+                  </For>
+                </select>
+              </Field>
+              <Field label={tr('m05ba996903ec')}>
+                <textarea
+                  autocomplete="off"
+                  spellcheck={false}
+                  value={keys()}
+                  onInput={(e) => setKeys(e.currentTarget.value)}
+                />
+              </Field>
+              <button>{tr('maf9ec3c645e3')}</button>
+            </form>
+          </Modal>
+        </Show>
         <form
           class="form-stack"
           onSubmit={async (e) => {

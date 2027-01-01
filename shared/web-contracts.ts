@@ -41,7 +41,7 @@ export const webSchemas = {
   'table.list': z.object({ agentId: id.optional() }),
   'table.save': z.object({
     id: id.optional(),
-    name,
+    name: z.string().trim().min(1).max(64),
     columns: z.array(name).min(1).max(30),
     grants: z.array(z.object({ agentId: id, write: z.boolean() })).max(200),
   }),
@@ -94,12 +94,13 @@ export const webSchemas = {
       .array(
         z.object({
           path: z.string().max(180),
-          content: z.string().max(2800000),
+          // 10 MB per file; base64 of 10 MB is 13,333,336 characters.
+          content: z.string().max(13_400_000),
           encoding: z.enum(['utf8', 'base64']).default('utf8'),
         }),
       )
       .min(1)
-      .max(100),
+      .max(20),
   }),
   'site.toggle': z.object({ id, enabled: z.boolean() }),
   'site.delete': z.object({ id }),

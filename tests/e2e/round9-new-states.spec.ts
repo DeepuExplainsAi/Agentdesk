@@ -38,7 +38,9 @@ test('new permission and named-profile surfaces have no accessibility or geometr
         );
         if (expandSidebar)
           await page.getByRole('button', { name: 'Toggle sidebar', exact: true }).click();
-        await states.find((state) => state.id === id)!.open({ page, base: host.base, ...data });
+        await states
+          .find((state) => state.id === id)!
+          .open({ page, base: host.base, dataDir: host.dir, ...data });
         await page.mouse.move(3, 3);
         expect((await auditPage(page)).findings, `${id}:${size.width}`).toEqual([]);
         expect(
@@ -77,7 +79,9 @@ test('rotation, archived context and multiple pending task previews pass accessi
         await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
         await page.goto(host.base);
         await page.locator('.page-rail').waitFor();
-        await states.find((state) => state.id === id)!.open({ page, base: host.base, ...data });
+        await states
+          .find((state) => state.id === id)!
+          .open({ page, base: host.base, dataDir: host.dir, ...data });
         if (id === 'task-preview-pending')
           await expect(page.locator('.task-preview')).toHaveCount(2);
         if (id === 'context-archive')
