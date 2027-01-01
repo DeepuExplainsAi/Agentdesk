@@ -11,7 +11,7 @@
     "total": 1373,
     "passes_true": 668,
     "passes_false": 705,
-    "blocked": 353,
+    "blocked": 354,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -14982,7 +14982,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 590
+      "order": 590,
+      "blocked": true,
+      "reason": "Spec-owner: the analytics transport and crash-report upload need a destination the spec does not name; the opt-in consent gate and sent-record queue are built."
     },
     {
       "id": "AUD-00-280",
