@@ -53,7 +53,8 @@ export type AgentQuestion = {
   resolution?: 'permission';
 };
 /** Why a provider turn failed, for the reason line on screen. */
-export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'other';
+// AUD-04-038-B: model_not_found is HTTP 410.
+export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'model_not_found' | 'other';
 
 export type Message = {
   /** Set when the user edited this turn: the id of the edited turn that replaced it. */

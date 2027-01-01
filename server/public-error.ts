@@ -4,7 +4,8 @@ export class PublicError extends Error {}
 export class ProviderError extends PublicError {
   constructor(
     message: string,
-    readonly reason: 'rate_limited' | 'auth' | 'unavailable' | 'other',
+    // AUD-04-038-B: 'model_not_found' is HTTP 410; failover treats it as 'other' (no failover rule in the spec).
+    readonly reason: 'rate_limited' | 'auth' | 'unavailable' | 'model_not_found' | 'other',
     /** The provider's display name, for the one plain sentence the screen shows. */
     readonly provider?: string,
     /** A limit refusal: 'rate' (too many requests) or 'usage' (quota or plan exhausted). */

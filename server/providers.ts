@@ -410,10 +410,12 @@ export function limitKind(status: number, body: string): 'rate' | 'usage' | unde
 }
 export function providerErrorReason(
   status: number,
-): 'rate_limited' | 'auth' | 'unavailable' | 'other' {
+): 'rate_limited' | 'auth' | 'unavailable' | 'model_not_found' | 'other' {
   if (status === 429) return 'rate_limited';
   if (status === 401 || status === 403) return 'auth';
   if (status >= 500) return 'unavailable';
+  // AUD-04-038-B: HTTP 410 is the spec's Model Not Found class.
+  if (status === 410) return 'model_not_found';
   return 'other';
 }
 /** One plain sentence: the provider's name, what happened, and the next step. No status code. */

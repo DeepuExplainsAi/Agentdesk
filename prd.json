@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1363,
-    "passes_true": 655,
+    "total": 1364,
+    "passes_true": 656,
     "passes_false": 708,
     "blocked": 346,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
-      "P3": 497,
+      "P3": 498,
       "P5": 82,
       "P4": 13
     }
@@ -13125,7 +13125,23 @@
       ],
       "passes": false,
       "order": 527,
-      "build_note": "Open: calling providerErrorClass from the provider error path in server/providers.ts. Built: model-not-found classes by 410 and message (038-A). HTTP 410 was already mapped in http-failure-kinds.ts."
+      "build_note": "Built: classes (038-A), HTTP 410 reason on the provider path and stored turns (038-B). Open: message-text route from providerErrorClass on non-HTTP errors."
+    },
+    {
+      "id": "AUD-04-038-B",
+      "title": "Model not found on the provider HTTP path: a 410 gives the model_not_found reason on the error and the stored turn; the backup schema and shared reason type accept it; failover unchanged",
+      "phase": "P3",
+      "source": "derived from AUD-04-038 (file 04 Model Not Found)",
+      "status": "passes",
+      "code_path": "server/providers.ts",
+      "acceptance": [
+        "providerErrorReason(410) is model_not_found; providerFailure carries it; causeOfError stays other",
+        "server/backup.ts enum and shared/types.ts ProviderErrorReason accept model_not_found",
+        "Tests: tests/aud-04-038-b-model-not-found-wiring.test.ts (4 behaviour + 1 source); backup family 3 files and provider and failover family 191 files passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: 2 of 4 red before the build. Failover is unchanged on purpose: the spec names the class but no failover rule. Open in parent: the message-text route (providerErrorClass on non-HTTP provider errors)."
     },
     {
       "id": "AUD-04-038-A",

@@ -55,7 +55,7 @@ const messageSchema = z.object({
   reaction: z.enum(['', 'like', 'heart', 'idea']).optional(),
   replyTo: id.optional(),
   deliveryId: id.optional(),
-  errorReason: z.enum(['rate_limited', 'auth', 'unavailable', 'other']).optional(),
+  errorReason: z.enum(['rate_limited', 'auth', 'unavailable', 'model_not_found', 'other']).optional(),
   errorProvider: z.string().max(200).optional(),
   reasoning: z.string().max(4000000).optional(),
   errorLimit: z.enum(['rate', 'usage']).optional(),
