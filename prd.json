@@ -8,16 +8,16 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1388,
-    "passes_true": 684,
+    "total": 1389,
+    "passes_true": 685,
     "passes_false": 704,
-    "blocked": 355,
+    "blocked": 356,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 103,
+      "P5": 104,
       "P4": 13
     }
   },
@@ -14831,7 +14831,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 581
+      "order": 581,
+      "blocked": true,
+      "reason": "Spec-owner: the recovery retry actions on the blocking screen are unnamed (spec only says recovery retry actions); the screen is live UI."
     },
     {
       "id": "AUD-00-047",
@@ -14867,7 +14869,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 583
+      "order": 583,
+      "build_note": "Built: 30-day window and gate actions (051-A). Open: Restore Server restart (relauncher unnamed), system trash move and gate screen (live)."
+    },
+    {
+      "id": "AUD-00-051-A",
+      "title": "Default local server soft-deletion gate: 30-day recovery window; inside it offers Restore Server and Move to System Trash Permanently; after it, no gate",
+      "phase": "P5",
+      "source": "derived from AUD-00-051 (Default Local Server Soft-Deletion Recovery Screen)",
+      "status": "passes",
+      "code_path": "server/server-soft-delete.ts",
+      "acceptance": [
+        "SOFT_DELETE_WINDOW_MS and softDeleteGate in server/server-soft-delete.ts",
+        "Tests: tests/aud-00-051-a-soft-delete-window.test.ts (3 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Pure window and actions. Open on parent 00-051: Restore Server restart (relauncher unnamed, as AUD-03-074) and the trash move and gate screen (live)."
     },
     {
       "id": "AUD-00-098",
