@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1383,
-    "passes_true": 679,
+    "total": 1384,
+    "passes_true": 680,
     "passes_false": 704,
     "blocked": 355,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 98,
+      "P5": 99,
       "P4": 13
     }
   },
@@ -15262,7 +15262,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 599
+      "order": 599,
+      "build_note": "Built: 12 s / hourly and 15 s / 6 h schedules (existing), minimum-version gate (114-A). Open: mandatory blocking screen (live UI) and upstream forced-minimum response format (unnamed in spec)."
+    },
+    {
+      "id": "AUD-01-114-A",
+      "title": "Minimum-version gate: a running version below the forced minimum is mandatory-update; at or above, or with no published minimum, ok",
+      "phase": "P5",
+      "source": "derived from AUD-01-114 (Update & Minimum-Version Enforcers)",
+      "status": "passes",
+      "code_path": "desktop/minimum-version-gate.ts",
+      "acceptance": [
+        "minimumVersionGate in desktop/minimum-version-gate.ts (compareVersions from server/tool-resolution.ts)",
+        "Tests: tests/aud-01-114-a-minimum-version-gate.test.ts (3 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Timings already built (server/update-timing.ts, desktop/update-schedule.ts). Open on parent 01-114: the blocking screen (AUD-00-041, live UI) and the upstream response parsing (format unnamed in spec)."
     },
     {
       "id": "AUD-01-115",
