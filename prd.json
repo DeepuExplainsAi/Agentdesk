@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1382,
-    "passes_true": 678,
+    "total": 1383,
+    "passes_true": 679,
     "passes_false": 704,
     "blocked": 355,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 97,
+      "P5": 98,
       "P4": 13
     }
   },
@@ -15195,7 +15195,22 @@
       ],
       "passes": false,
       "order": 597,
-      "build_note": "Built: read-only diagnostics surface, 405 for writes, port fallback (AUD-01-069-A). Open: admin recovery controls and the entry wiring that starts it on crash loop or newer database."
+      "build_note": "Built: read-only diagnostics (069-A), entry decision (069-B). Open: calling the decision at boot in server/index.ts and starting startSafeModeServer; admin recovery controls (no control list in the spec)."
+    },
+    {
+      "id": "AUD-01-069-B",
+      "title": "Safe-mode entry decision: three consecutive boot failures or a newer database enter the safe-mode listener when headless and the recovery window on desktop; otherwise normal boot",
+      "phase": "P5",
+      "source": "derived from AUD-01-069 (Server Safe-Mode Recovery HTTP Server)",
+      "status": "passes",
+      "code_path": "server/safe-mode-entry.ts",
+      "acceptance": [
+        "safeModeEntryAction in server/safe-mode-entry.ts, threshold from START_ATTEMPTS_THRESHOLD",
+        "Tests: tests/aud-01-069-b-safe-mode-entry.test.ts (4 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Decision only; the boot in server/index.ts does not yet call it (open on 01-069)."
     },
     {
       "id": "AUD-01-069-A",
