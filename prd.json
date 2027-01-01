@@ -8,16 +8,16 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1369,
-    "passes_true": 661,
-    "passes_false": 708,
+    "total": 1370,
+    "passes_true": 663,
+    "passes_false": 707,
     "blocked": 353,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 84,
+      "P5": 85,
       "P4": 13
     }
   },
@@ -13139,9 +13139,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
+      "passes": true,
       "order": 526,
-      "build_note": "Open: the connection-level classification path in providers.ts (the send call). Built: all network codes including unreachable and socket hang-up (036-A)."
+      "build_note": "Built: all network codes and socket hangup (036-A); timeout split from network (036-B). No DNS retry: spec names the class, no retry rule.",
+      "blocked": null
     },
     {
       "id": "AUD-04-036-A",
@@ -13158,6 +13159,22 @@
       "passes": true,
       "order": 526,
       "note": "Test first (red: codes and message not mapped). Reset, DNS retry, not-found and refused codes were already mapped. Connection-level wiring is open."
+    },
+    {
+      "id": "AUD-04-036-B",
+      "title": "Connection-level failures keep their class: a timed-out provider send is a timeout failure; connection reset, DNS lookup, host not found, refused, unreachable and socket hangup are network failures; public text unchanged",
+      "phase": "P5",
+      "source": "derived from AUD-04-036 (Network Failure)",
+      "status": "passes",
+      "code_path": "server/provider-send-failure.ts",
+      "acceptance": [
+        "providerSendFailure in server/provider-send-failure.ts carries transportCause; causeOfError reads it first (server/failover-causes.ts)",
+        "server/providers.ts final send catch throws providerSendFailure(error)",
+        "Tests: tests/aud-04-036-a-transport-classes.test.ts (11 passed); provider, failover and openai family 202 files, 733 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). The spec names the Network Failure class and no DNS retry rule, so no retry was added."
     },
     {
       "id": "AUD-04-038",

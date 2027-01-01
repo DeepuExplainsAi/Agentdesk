@@ -1,6 +1,7 @@
 import { providerCooldown } from './provider-cooldown';
 import { backupCandidates } from './provider-holds';
 import { causeOfError, emptyAnswerError, failoverDecision } from './failover-causes';
+import { providerSendFailure } from './provider-send-failure';
 import { silentRetryAllowed } from './empty-answer-retry';
 import { usageLimitGate } from './usage-limit-gate';
 import {
@@ -769,7 +770,7 @@ export async function openAIStream(
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
         );
-      throw new PublicError('Provider could not be reached. Check endpoint and network access.');
+      throw providerSendFailure(error);
     }
     if (!response.ok) {
       // Restarting the whole turn would replay already executed tools and lose
