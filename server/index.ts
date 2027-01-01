@@ -53,7 +53,7 @@ import { safePath } from './safe-path';
 import './environment';
 import express from 'express';
 import { randomBytes } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { Core } from './core';
 import { Store } from './db';
@@ -76,9 +76,17 @@ import { Workflows } from './workflows';
 import { registerSettings } from './settings';
 import { storageAlertCode } from './busy-retry';
 import { RetentionScheduler } from './data-retention';
+import { bootAttempt, bootReachedRunning } from './start-attempts';
 // AUD-01-001-AZ: the boot plan is validated before any service starts (unknown or cyclic plans throw).
 bootOrder();
 const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
+// AUD-03-072-C: each start is counted on disk before the database opens. Three unfinished starts in a row need recovery.
+mkdirSync(dir, { recursive: true });
+const startAttemptsFile = join(dir, 'start-attempts.json');
+const bootVersion = process.env.npm_package_version ?? 'unknown';
+const boot = await bootAttempt(startAttemptsFile, bootVersion, Date.now());
+if (boot.recoveryNeeded)
+  writeLogLine(JSON.stringify({ event: 'crash-loop-recovery-needed', consecutiveBootFailures: boot.state.consecutiveBootFailures }));
 export const core = new Core(await Store.open(dir));
 // DLT-FEAT-05: the daily side-thread retention pass (first pass 5 minutes after start; disabled by default).
 const retentionScheduler = new RetentionScheduler(core, dir, Date.now()).start();
@@ -439,7 +447,11 @@ app.use((err: any, _req: any, res: any, _next: any) => {
 const server = app.listen(
   Number(process.env.PORT ?? 3001),
   process.env.AGENTDESK_BIND_HOST || '0.0.0.0',
-  () => writeLogLine(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port })),
+  () => {
+    writeLogLine(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port }));
+    // AUD-03-072-C: the boot reached running, so the start count resets on disk.
+    bootReachedRunning(startAttemptsFile, bootVersion);
+  },
 );
 // Spec file 00 row 245 (AUD-00-245-J): the phone link state, pairing commands and WebSocket bridge.
 const phoneLink = attachPhoneLink(server, core, secrets);
